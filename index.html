@@ -47,12 +47,29 @@ h1 span{display:block}
 small{border-top:1px solid #2224;padding-top:12px;font:600 14px Inter,Arial,sans-serif;letter-spacing:-.025em}i{font:24px/1 Arial}
 .full{transform:rotateY(180deg);font:14px/1.34 Inter,Arial,sans-serif;letter-spacing:-.025em;padding:22px;gap:8px}.full>span{margin:auto 0}
 .controls{font-size:14px;letter-spacing:-.02em;gap:16px}
-.arrow{width:44px;height:44px;border:1px solid #24242345;border-radius:50%;font:22px Arial;background:#fff9;transition:.2s}.arrow:hover{background:var(--ink);color:white}.arrow:active{transform:scale(.9)}
+.arrow{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #24242345;border-radius:50%;font:22px Arial;background:#fff9;transition:.2s}.arrow:hover{background:var(--ink);color:white}.arrow:active{transform:scale(.9)}
 h2{font-size:30px;letter-spacing:-.055em;line-height:1.2}section,footer{margin-bottom:88px;scroll-margin-top:24px}.bar{margin-bottom:24px}
-figure img{display:block;width:100%;height:100%;object-fit:contain}.frame{background:white;aspect-ratio:1.6;overflow:hidden;border-radius:16px;box-shadow:0 6px 24px #30241010,0 0 0 1px #25241220}
+figure img{display:block;width:100%;height:100%;object-fit:contain}.frame{background:white;aspect-ratio:1.8;position:relative;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden;border-radius:16px;box-shadow:0 6px 24px #30241010,0 0 0 1px #25241220}
 figcaption{margin-top:16px;font-weight:550;letter-spacing:-.025em}time,#count{font:14px ui-monospace,monospace;color:#575751}
-.row{border-bottom:1px solid var(--line);padding:18px 0;letter-spacing:-.025em;font-size:19px}.row a{text-decoration:none}#writing .row:last-child{border-bottom:0}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:60px}.cols p,footer p{margin-top:16px;line-height:1.9}footer a{color:var(--blue)}
+.row{border-bottom:1px solid var(--line);padding:18px 0;letter-spacing:-.025em;font-size:19px}.row a{color:var(--blue);text-decoration:none}.row a:hover,.row a:focus-visible{text-decoration:underline}
+details{border-bottom:1px solid var(--line)}
+summary.row{cursor:pointer;list-style:none;border:0;position:relative;padding-right:40px}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{color:var(--blue)}
+summary:after{content:'';position:absolute;right:6px;top:50%;width:14px;height:14px;transform:translateY(-50%);background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+details[open] summary:after{background-size:100% 2px,0 0}
+details p{max-width:68ch;color:#474541;line-height:1.65;padding:0 0 24px}
+details p strong{display:block;font-size:14px;margin-bottom:6px}#writing .row:last-child{border-bottom:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:54px}
+.cols>div{padding:clamp(20px,3vw,34px);border-radius:20px;border:1px solid #322d191a;background:#fff3c9;box-shadow:0 3px 0 #372e160c}
+.cols>div+div{background:#e2eaff}
+.cols h2{font-size:clamp(24px,3vw,30px)}
+.track{position:absolute;inset:0;display:flex;width:100%;height:100%;transform:translateX(-100%)}
+.frame img{pointer-events:none;flex:0 0 100%;min-width:0}.frame:active{cursor:grabbing}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:16px}}
+@media(max-width:390px){#work .bar{gap:6px}#work h2{font-size:21px}#work .controls{gap:4px}#count{font-size:12px}}
+@media(max-width:345px){#count{display:none}}
+.cols p,footer p{margin-top:16px;line-height:1.9}footer a{color:var(--blue)}
 @media(max-width:840px){header{grid-template-columns:1fr;gap:72px;justify-items:center;padding:56px 0 64px}.intro{text-align:center;margin:24px auto 0}h1{text-align:center;font-size:clamp(60px,16vw,94px)}.deck{width:100%}.stack{width:min(328px,80vw)}section{margin-bottom:64px}}
 @media(max-width:650px){.row{align-items:start;flex-direction:column;gap:4px;font-size:17px}.cols{grid-template-columns:1fr;margin-top:40px}h2{font-size:25px}.controls{gap:10px}.face{padding:20px;font-size:25px}.card:first-child .face:not(.full){font-size:34px}.full{font-size:14px;padding:16px}.stack{height:400px}.frame{border-radius:9px}}
 @media(max-width:370px){.stack{height:460px}.controls{font-size:13px}.full{line-height:1.25}small{font-size:12px}}
@@ -63,7 +80,7 @@ figcaption{margin-top:16px;font-weight:550;letter-spacing:-.025em}time,#count{fo
 <main>
 <header>
 <div><h1>Philip <span>Ardeljan</span></h1>
-<p class="intro">I'm a designer with a bias towards building and shipping.</p></div>
+<p class="intro">is a product designer with a bias towards building and shipping.</p></div>
 <div class="deck" role="group" aria-label="Recommendations">
 <div class="stack"><button class="card" aria-pressed="false" aria-label="Justin, Co-founder. Philip has taken our products to a whole new level. With a consistently friendly tone and open communication, Philip works very well with engineers, scrum masters, product owners and customer-facing staff. Philip is equally capable of two things: bringing another person's vision to life faithfully; and taking the seed of the initial idea and coming back with a much better alternative. I highly recommend Philip.">
   <span class="spin" aria-hidden="true">
@@ -107,15 +124,27 @@ figcaption{margin-top:16px;font-weight:550;letter-spacing:-.025em}time,#count{fo
     <span class="face full"><span>Philip is an exceptional product designer with a keen eye for detail and innovative solutions. His user-centric approach consistently delivers outstanding results, blending aesthetics with functionality. A collaborative professional, Philip excels at turning complex ideas into elegant, impactful designs.</span><small>Geoff · Software engineer <i>↻</i></small></span>
   </span>
 </button></div>
-<div class="controls"><button class="arrow" id="cardPrev" aria-label="Previous recommendation">←</button><span>Swipe · Tap to flip</span><button class="arrow" id="cardNext" aria-label="Next recommendation">→</button></div></div>
+<div class="controls"><button class="arrow" id="cardPrev" aria-label="Previous recommendation"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="arrow" id="cardNext" aria-label="Next recommendation"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
 </header>
-<section id="work"><div class="bar"><h2>Selected work</h2><div class="controls"><button class="arrow" id="workPrev" aria-label="Previous screenshot">←</button><span id="count">01 / 07</span><button class="arrow" id="workNext" aria-label="Next screenshot">→</button></div></div>
-<figure><div class="frame"><img id="shot" src="img/1 MarkMyWords - AI Upload Agent.png" alt="MarkMyWords - AI Upload Agent"></div><figcaption aria-live="polite"></figcaption></figure></section>
+<section id="work"><div class="bar"><h2>Selected work</h2><div class="controls"><button class="arrow" id="workPrev" aria-label="Previous screenshot"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span id="count">01 / 07</span><button class="arrow" id="workNext" aria-label="Next screenshot"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+<figure><div class="frame"><img draggable="false" id="shot" src="img/1 MarkMyWords - AI Upload Agent.png" alt="MarkMyWords - AI Upload Agent"></div><figcaption aria-live="polite"></figcaption></figure></section>
 <section><h2>Career</h2>
-<div class="row"><span>Head of Design at MarkMyWords</span><time>2025-Present</time></div>
-<div class="row"><span>Product Designer at Maths Pathway</span><time>2017-2025</time></div>
-<div class="row"><span>UI/UX Designer at NZX Limited</span><time>2015-2016</time></div>
-<div class="row"><span>UI/UX Designer at Saasu</span><time>2013-2015</time></div>
+<details>
+  <summary class="row"><span>Head of Design at MarkMyWords</span><time>2025-Present</time></summary>
+  <p><strong>Jul 2025 – Present</strong>I design tools that help teachers assess student writing, spot gaps in understanding and decide what to teach next. I work with teachers and engineers to make AI-assisted marking faster while keeping teachers in control of the feedback.</p>
+</details>
+<details>
+  <summary class="row"><span>Product Designer at Maths Pathway</span><time>2017-2025</time></summary>
+  <p><strong>Mar 2017 – Jan 2025</strong>I led design for education platforms used by more than 70,000 high school students and teachers. I redesigned the student and teacher experiences and worked with engineers to build a shared design system and improve accessibility.</p>
+</details>
+<details>
+  <summary class="row"><span>UI/UX Designer at NZX Limited</span><time>2015-2016</time></summary>
+  <p><strong>Jun 2015 – Dec 2016</strong>I redesigned the Profarmer web platform, refreshed its iOS apps and designed SalesMate for iPhone. I also worked with engineers to improve onboarding and bring a consistent visual identity to NZX’s Australian agriculture products.</p>
+</details>
+<details>
+  <summary class="row"><span>UI/UX Designer at Saasu</span><time>2013-2015</time></summary>
+  <p><strong>Oct 2013 – May 2015</strong>I designed new accounting features and redesigned the marketing website and help centre. I also created “Saasu 2023”, a concept for the future of the product, and designed campaigns with PayPal, Westpac and OzForex.</p>
+</details>
 <div class="cols"><div><h2>Specialities</h2><p>Product Design<br>User Interface Design<br>Prototyping &amp; Interaction Design</p></div>
 <div><h2>I'm all about</h2><p>Understanding user needs<br>Designing intuitive products<br>Collaborating with software engineers</p></div></div></section>
 <section id="writing"><h2>Writing</h2>
@@ -165,20 +194,83 @@ const work = [
     "Education"
   ]
 ];
-let slide = 0;
-function show(offset){
-  slide = (slide + offset + work.length) % work.length;
-  const [url, title, category] = work[slide];
-  $('#shot').src = url;
-  $('#shot').alt = title;
-  $('figcaption').textContent = title + ' · ' + category;
-  $('#count').textContent = String(slide+1).padStart(2,'0') + ' / 07';
-}
-$('#workPrev').onclick = () => show(-1);
-$('#workNext').onclick = () => show(1);
-show(0);
-
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let slide = 0;
+const gallery = $('.frame');
+const track = document.createElement('div');
+track.className = 'track';
+const shot = $('#shot');
+shot.removeAttribute('id');
+gallery.append(track);
+track.append(shot);
+let gesture = null, motion = null;
+const wrap = n => (n + work.length) % work.length;
+function neighbour(offset){
+  const image = new Image();
+  image.alt = '';
+  image.draggable = false;
+  image.src = work[wrap(slide + offset)][0];
+  return image;
+}
+function describe(){
+  const [, title, category] = work[slide];
+  track.children[1].alt = title;
+  $('figcaption').textContent = title + ' · ' + category;
+  $('#count').textContent = [slide+1,work.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+}
+track.prepend(neighbour(-1));
+track.append(neighbour(1));
+describe();
+function settle(direction, from=0){
+  const finish = () => {
+    if(direction){
+      track.children[1].alt = '';
+      slide = wrap(slide + direction);
+      if(direction>0){
+        track.firstElementChild.remove();
+        track.append(neighbour(1));
+      }else{
+        track.lastElementChild.remove();
+        track.prepend(neighbour(-1));
+      }
+      describe();
+    }
+    track.style.transform = '';
+    motion = null;
+  };
+  if(reduced.matches || !track.animate) return finish();
+  const animation = track.animate([
+    {transform:'translateX(calc(-100% + '+from+'px))'},
+    {transform:'translateX('+(-100-direction*100)+'%)'}
+  ],{duration:260,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+  motion = animation;
+  animation.onfinish = () => {animation.cancel();finish()};
+}
+$('#workPrev').onclick = () => {if(!gesture && !motion) settle(-1)};
+$('#workNext').onclick = () => {if(!gesture && !motion) settle(1)};
+gallery.onpointerdown = e => {
+  if(!e.isPrimary || e.button !== 0 || motion || gesture) return;
+  gallery.setPointerCapture(e.pointerId);
+  gesture = {id:e.pointerId,x:e.clientX,y:e.clientY,dx:0};
+};
+gallery.onpointermove = e => {
+  if(gesture?.id !== e.pointerId) return;
+  const dx = e.clientX - gesture.x;
+  if(!gesture.dx && Math.abs(dx) < Math.max(6,Math.abs(e.clientY-gesture.y))) return;
+  const limit = gallery.clientWidth;
+  gesture.dx = Math.max(-limit,Math.min(limit,dx));
+  track.style.transform = 'translateX(calc(-100% + '+gesture.dx+'px))';
+};
+gallery.onpointerup = gallery.onpointercancel = gallery.onlostpointercapture = e => {
+  if(gesture?.id !== e.pointerId) return;
+  const {dx} = gesture;
+  gesture = null;
+  if(!dx) return;
+  const change = e.type === 'pointerup' && Math.abs(dx) > Math.min(65,gallery.clientWidth*.16);
+  settle(change ? -Math.sign(dx) : 0,dx);
+};
+
+
 const deck = Array.from(document.querySelectorAll('.card'), el => ({el, x:0,y:0,r:0,s:1,vx:0,vy:0,vr:0,vs:0}));
 let drag, frame;
 function render(c){
