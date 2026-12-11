@@ -21,556 +21,234 @@
         <meta charset="UTF-8">
 
         <style>
-
-         *{
-             -webkit-font-smoothing:antialiased;
-             margin:0;
-             padding:0;
-             box-sizing:border-box;
-             letter-spacing:-0.3px;
-         }
-
-         body{
-             font-family:"Inter",sans-serif;
-             background:#ffffff;
-             color:#7B7B7B;
-             line-height:1.6;
-         }
-
-         .container{
-             max-width:650px;
-             margin:0 auto;
-             padding:0 2rem;
-         }
-
-         /* Header */
-
-         .header{
-             padding:6rem 0 1rem;
-         }
-
-         .header h1{
-             font-size:2rem;
-             font-weight:700;
-             margin-bottom:.25rem;
-             color:#000;
-         }
-
-         .subtitle{
-             font-size:1.2rem;
-             color:#777;
-             margin-top:-.5rem;
-         }
-
-         .intro{
-             font-size:1.05rem;
-             color:#555;
-             font-weight:400;
-             margin-top:1rem;
-         }
-
-         /* Section titles */
-
-         .section-title{
-             font-size:1.1rem;
-             font-weight:700;
-             margin-bottom:.5rem;
-             color:#000;
-         }
-
-         /* Career */
-
-         .career-section{
-             margin:3rem 0;
-         }
-
-         .career-item{
-             display:flex;
-             justify-content:space-between;
-             align-items:flex-start;
-             padding:0 0 .6rem;
-             font-size:.95rem;
-             color:#999;
-         }
-
-         .career-date{
-             white-space:nowrap;
-             margin-left:2rem;
-         }
-
-         /* Two column */
-
-         .two-column{
-             display:grid;
-             grid-template-columns:1fr 1fr;
-             gap:3rem;
-             margin:3rem 0;
-         }
-
-         .list-items{
-             list-style:none;
-         }
-
-         .list-items li{
-             margin-bottom:.5rem;
-             font-size:.95rem;
-             color:#999;
-         }
-
-         /* Premium Badges */
-
-         .badge{
-             font-size:.72rem;
-             font-weight:500;
-             padding:4px 10px;
-             border-radius:999px;
-             display:inline-flex;
-             align-items:center;
-             justify-content:center;
-             border:1px solid rgba(0,0,0,0.06);
-             background:rgba(255,255,255,0.8);
-             backdrop-filter:blur(6px);
-             box-shadow:
-                 0 1px 1px rgba(0,0,0,0.04),
-                 0 2px 6px rgba(0,0,0,0.04);
-             white-space:nowrap;
-             letter-spacing:.2px;
-             max-width: 90px;
-         }
-
-         /* Category styles */
-
-         .badge-education{
-             background:rgba(60,120,255,0.08);
-             color:#2f5edc;
-             border-color:rgba(60,120,255,0.15);
-         }
-
-         .badge-finance{
-             background:rgba(46,160,90,0.08);
-             color:#1f7a4a;
-             border-color:rgba(46,160,90,0.15);
-         }
-
-         .badge-accounting{
-             background:rgba(255,140,60,0.08);
-             color:#b05a1f;
-             border-color:rgba(255,140,60,0.15);
-         }
-
-         .badge-personal{
-             background:rgba(130,90,255,0.08);
-             color:#6a46d4;
-             border-color:rgba(130,90,255,0.15);
-         }
-
-         /* Two column */
-
-         .two-column{
-             display:grid;
-             grid-template-columns:1fr 1fr;
-             gap:3rem;
-             margin:3rem 0 6rem;
-         }
-
-         .list-items{
-             list-style:none;
-         }
-
-         .list-items li{
-             margin-bottom:.5rem;
-             font-size:.95rem;
-             color:#999;
-         }
-
-         /* Carousel */
-
-         .carousel-section{
-             margin:3rem 0 6rem;
-             text-align:center;
-         }
-
-         .work-carousel-container{
-             position:relative;
-             margin:3rem auto;
-             padding:0 1rem;
-         }
-
-         .work-carousel{
-             display:flex;
-             flex-direction:column;
-             align-items:center;
-         }
-
-         .work-carousel-content{
-             position:relative;
-             width:100%;
-             margin-bottom:1.5rem;
-         }
-
-         .work-item-content{
-             width:100%;
-             opacity:0;
-             position:absolute;
-             top:0;
-             left:0;
-             transition:opacity .35s ease;
-             pointer-events:none;
-         }
-
-         .work-item-content.active{
-             opacity:1;
-             position:relative;
-             pointer-events:auto;
-         }
-
-         .work-screenshot{
-             width:100%;
-             max-width:900px;
-             vertical-align:middle;
-             border-radius:14px;
-             border:1px solid #e5e5e5;
-         }
-
-         .work-caption{
-             display:flex;
-             align-items:center;
-             justify-content:space-between;
-             width:100%;
-             max-width:900px;
-             margin:0 auto;
-         }
-
-         .work-title{
-             font-size:.95rem;
-             color:#888;
-             display:flex;
-             align-items:center;
-             gap:8px;
-             justify-content:center;
-         }
-
-         /* Carousel buttons */
-
-         .carousel-nav{
-             background:rgba(255,255,255,.9);
-             border:1px solid #e5e5e5;
-             color:#333;
-             font-size:1.2rem;
-             padding:.5rem .75rem;
-             cursor:pointer;
-             border-radius:8px;
-             min-width:44px;
-             height:44px;
-             display:flex;
-             align-items:center;
-             justify-content:center;
-             transition:.2s;
-         }
-
-         .carousel-nav:hover{
-             background:#fff;
-             box-shadow:0 6px 14px rgba(0,0,0,.08);
-         }
-
-         /* Writing */
-
-         .writing-section{
-             margin:3rem 0;
-         }
-
-         .writing-item{
-             display:flex;
-             justify-content:space-between;
-             padding:.5rem 0;
-         }
-
-         .writing-date{
-             font-size:.95rem;
-             margin-right:2rem;
-             opacity:.8;
-             min-width:100px;
-         }
-
-         .writing-title a{
-             color:#999;
-             text-decoration:underline;
-         }
-
-         .writing-title a:hover{
-             color:#000;
-         }
-
-         /* Contact */
-
-         .contact-section{
-             margin:6rem 0 8rem;
-         }
-
-         .contact-link{
-             color:#999;
-             text-decoration:underline;
-         }
-
-         .contact-link:hover{
-             color:#000;
-         }
-
-         /* Mobile */
-
-         @media (max-width:768px){
-
-             .container{
-                 padding:0 1rem;
-             }
-
-             .header h1{
-                 font-size:1.75rem;
-             }
-
-             .two-column{
-                 grid-template-columns:1fr;
-                 gap:2rem;
-             }
-
-             .header{ padding:3rem 0 0; }
-             .career-item, .writing-item{
-                 flex-direction:column;
-                 gap:0;
-                 padding:0 0 1rem;
-             }
-             .career-date, .writing-date{
-                 margin:0;
-                 font-size:.875rem;
-             }
-             .career-section, .two-column, .carousel-section,
-             .work-carousel-container, .writing-section{ margin:2.5rem auto; }
-             .work-carousel-content{ margin-bottom:1rem; }
-             .work-caption{ gap:.5rem; }
-             .work-title{
-                 flex-direction:column;
-                 gap:.25rem;
-                 line-height:1.4;
-                 min-width:0;
-                 overflow-wrap:anywhere;
-             }
-             .contact-section{
-                 margin:2.5rem 0 4rem;
-                 overflow-wrap:anywhere;
-             }
-         }
-
-        </style>
-    </head>
-
-    <body>
-
-        <div class="container">
-
-            <header class="header">
-                <h1>Philip Ardeljan</h1>
-                <p class="subtitle">Designer</p>
-                <p class="intro">I'm a designer with a bias towards building and shipping.</p>
-            </header>
-
-            <section class="career-section">
-
-                <h2 class="section-title">Career</h2>
-
-                <div class="career-item">
-                    <span>Head of Design at MarkMyWords</span>
-                    <span class="career-date">2025-Present</span>
-                </div>
-
-                <div class="career-item">
-                    <span>Product Designer at Maths Pathway</span>
-                    <span class="career-date">2017-2025</span>
-                </div>
-
-                <div class="career-item">
-                    <span>UI/UX Designer at NZX Limited</span>
-                    <span class="career-date">2015-2016</span>
-                </div>
-
-                <div class="career-item">
-                    <span>UI/UX Designer at Saasu</span>
-                    <span class="career-date">2013-2015</span>
-                </div>
-
-            </section>
-
-            <div class="two-column">
-
-                <section>
-                    <h2 class="section-title">Specialities</h2>
-                    <ul class="list-items">
-                        <li>Product Design</li>
-                        <li>User Interface Design</li>
-                        <li>Prototyping & Interaction Design</li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h2 class="section-title">I'm all about:</h2>
-                    <ul class="list-items">
-                        <li>Understanding user needs</li>
-                        <li>Designing intuitive products</li>
-                        <li>Collaborating with software engineers</li>
-                    </ul>
-                </section>
-
-            </div>
-
-        </div>
-
-        <section class="carousel-section">
-
-            <div class="work-carousel-container">
-
-                <div class="work-carousel">
-
-                    <div class="work-carousel-content" id="workCarouselContent">
-
-                        <div class="work-item-content active">
-                            <img src="img/1 MarkMyWords - AI Upload Agent.png" alt="MarkMyWords - AI Upload Agent" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/2 Maths Pathway - Learning Platform.png" alt="Maths Pathway - Learning Platform" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/3 NZX Limited - Trading Interface.png" alt="NZX Limited - Trading Interface" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/4 Maths Pathway - Student Platform.png" alt="Maths Pathway - Student Platform" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/5 Maths Pathway - Learning Platform.png" alt="Maths Pathway - Learning Platform" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/6 Loaf - SVG Tool.png" alt="Loaf - SVG Tool" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/7 Maths Pathway - Learning Platform.png" alt="Maths Pathway - Learning Platform" class="work-screenshot">
-                        </div>
-
-                    </div>
-
-                    <div class="work-caption">
-
-                        <button class="carousel-nav prev" aria-label="Previous screenshot" onclick="previousWork()">‹</button>
-
-                        <p class="work-title" id="workTitle" aria-live="polite"></p>
-
-                        <button class="carousel-nav next" aria-label="Next screenshot" onclick="nextWork()">›</button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <div class="container">
-
-            <section class="writing-section">
-
-                <h2 class="section-title">Writing</h2>
-
-                <div class="writing-item">
-                    <span class="writing-date">21 Oct 2025</span>
-                    <span class="writing-title"><a href="blog/should-designers-prompt/">Should designers prompt?</a></span>
-                </div>
-
-                <div class="writing-item">
-                    <span class="writing-date">26 Jan 2022</span>
-                    <span class="writing-title"><a href="blog/airpods-dont-just-work/">AirPods don't "Just Work"</a></span>
-                </div>
-
-                <div class="writing-item">
-                    <span class="writing-date">21 Jul 2020</span>
-                    <span class="writing-title"><a href="blog/fast-design-will-kill-your-product/">Fast design will kill your product</a></span>
-                </div>
-
-                <div class="writing-item">
-                    <span class="writing-date">17 Mar 2020</span>
-                    <span class="writing-title"><a href="blog/the-future-of-design-tools-and-why-developers-should-care/">The future of design tools</a></span>
-                </div>
-
-                <div class="writing-item">
-                    <span class="writing-date">17 Nov 2016</span>
-                    <span class="writing-title"><a href="blog/15kb-of-css-is-all-youll-ever-need">15kb of CSS is all you'll ever need ⚡</a></span>
-                </div>
-
-            </section>
-
-            <section class="contact-section">
-
-                <h2 class="section-title">Want to have a chat?</h2>
-
-                <p>
-                    <a class="contact-link" href="https://x.com/philipardeljan">Reach out on Twitter (X)</a>
-                    or send me an email: philip@ardeljan.com
-                </p>
-
-            </section>
-
-        </div>
-
-        <script>
-
-         let currentWorkIndex=0;
-
-         const workItems=[
-             {title:"MarkMyWords, AI Upload Agent",category:"Education",class:"badge-education"},
-             {title:"Maths Pathway, Learning Platform",category:"Education",class:"badge-education"},
-             {title:"NZX Limited, Trading Interface",category:"Agriculture",class:"badge-finance"},
-             {title:"Maths Pathway, Student Platform",category:"Education",class:"badge-education"},
-             {title:"Maths Pathway, Learning Platform",category:"Education",class:"badge-education"},
-             {title:"Loaf, SVG Tool",category:"Personal",class:"badge-personal"},
-             {title:"Maths Pathway, Learning Platform",category:"Education",class:"badge-education"}
-         ];
-
-         function nextWork(){
-             currentWorkIndex=(currentWorkIndex+1)%workItems.length;
-             updateWorkCarousel();
-         }
-
-         function previousWork(){
-             currentWorkIndex=(currentWorkIndex-1+workItems.length)%workItems.length;
-             updateWorkCarousel();
-         }
-
-         function updateWorkCarousel(){
-
-             const items=document.querySelectorAll('#workCarouselContent .work-item-content');
-             const title=document.getElementById('workTitle');
-
-             items.forEach((item,index)=>{
-                 item.setAttribute('aria-hidden', index !== currentWorkIndex);
-                 if(index===currentWorkIndex){
-                     item.classList.add('active');
-                 }else{
-                     item.classList.remove('active');
-                 }
-             });
-
-             const work=workItems[currentWorkIndex];
-
-             title.innerHTML=
-                 `${work.title}<span class="badge ${work.class}">${work.category}</span>`;
-
-         }
-
-         updateWorkCarousel();
-
-        </script>
-
-    </body>
+*{box-sizing:border-box}
+:root{--ink:#21201e;--blue:#284dda;--line:#d7d6cf}
+body{margin:0;background:radial-gradient(#dad9d3 .85px,transparent 1px) center top/20px 20px,#faf9f5;color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+main{width:min(1040px,89%);margin:auto}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--blue)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+nav,.bar,.row,small,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:32px 0;font-size:15px;font-weight:550;gap:28px}
+nav a{text-decoration:none}nav a:last-child{color:var(--blue)}
+.logo{margin-right:auto;display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.04em}
+.logo svg{width:43px;transition:transform .5s}.logo:hover svg{transform:rotate(90deg)}
+header{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:52px 0 92px;gap:36px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(74px,9vw,108px);line-height:.92;letter-spacing:-.085em;font-weight:680}
+h1 span{display:block;position:relative;width:max-content}h1 svg{width:100%;position:absolute;left:3%;top:96%;color:var(--blue)}
+.intro{font-size:clamp(21px,2.3vw,27px);max-width:16em;letter-spacing:-.045em;line-height:1.32;margin-top:44px;text-wrap:balance}
+.deck{display:grid;justify-items:center;gap:38px;min-width:0}
+.stack{display:grid;width:min(328px,86%);min-width:0;height:404px;isolation:isolate}
+.card{grid-area:1/1;min-width:0;width:100%;height:100%;position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;perspective:1100px;--paper:#ffdf78}
+.card:nth-child(2){--paper:#b8cbff}.card:nth-child(3){--paper:#ff967b}
+.spin,.face{position:absolute;inset:0;border-radius:20px}
+.spin{transform-style:preserve-3d;transition:transform .57s cubic-bezier(.2,.8,.2,1);box-shadow:0 2px 2px #49321720,0 10px 24px #45311820,0 1px 0 1px #49321725}
+.card[aria-pressed=true] .spin{transform:rotateY(180deg)}
+.face{background:var(--paper);backface-visibility:hidden;display:flex;flex-direction:column;text-align:left;padding:26px;justify-content:space-between;font:27px/1.1 Georgia,serif;letter-spacing:-.035em;box-shadow:inset 0 0 0 1px #fff5}
+.face b{font: bold 84px/.82 Georgia;height:42px}.card:first-child .face:not(.full){font-size:39px}
+small{border-top:1px solid #2224;padding-top:12px;font:600 14px Inter,Arial,sans-serif;letter-spacing:-.025em}i{font:24px/1 Arial}
+.full{transform:rotateY(180deg);font:14px/1.34 Inter,Arial,sans-serif;letter-spacing:-.025em;padding:22px;gap:8px}.full>span{margin:auto 0}
+.controls{font-size:14px;letter-spacing:-.02em;gap:16px}
+.arrow{width:44px;height:44px;border:1px solid #24242345;border-radius:50%;font:22px Arial;background:#fff9;transition:.2s}.arrow:hover{background:var(--ink);color:white}.arrow:active{transform:scale(.9)}
+h2{font-size:30px;letter-spacing:-.055em;line-height:1.2}section,footer{margin-bottom:88px;scroll-margin-top:24px}.bar{margin-bottom:24px}
+figure img{display:block;width:100%;height:100%;object-fit:contain}.frame{background:white;aspect-ratio:1.6;overflow:hidden;border-radius:16px;box-shadow:0 6px 24px #30241010,0 0 0 1px #25241220}
+figcaption{margin-top:16px;font-weight:550;letter-spacing:-.025em}time,#count{font:14px ui-monospace,monospace;color:#575751}
+.row{border-bottom:1px solid var(--line);padding:18px 0;letter-spacing:-.025em;font-size:19px}.row a{text-decoration:none}.row a:after{content:' ↗';color:var(--blue)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:60px}.cols p,footer p{margin-top:16px;line-height:1.9}footer{border-top:1px solid var(--line);padding-top:40px}footer a{color:var(--blue)}
+@media(max-width:840px){header{grid-template-columns:1fr;gap:72px;justify-items:center;padding:32px 0 64px}.intro{text-align:center;margin:38px auto 0}h1{text-align:center;font-size:clamp(60px,16vw,94px)}h1 span{margin:auto}.deck{width:100%}.stack{width:min(328px,80vw)}section{margin-bottom:64px}}
+@media(max-width:650px){nav{gap:16px;font-size:14px;padding:22px 0}.logo svg{width:34px}.row{align-items:start;flex-direction:column;gap:4px;font-size:17px}.cols{grid-template-columns:1fr;margin-top:40px}h2{font-size:25px}.controls{gap:10px}.face{padding:20px;font-size:25px}.card:first-child .face:not(.full){font-size:34px}.full{font-size:14px;padding:16px}.stack{height:400px}.frame{border-radius:9px}}
+@media(max-width:370px){.stack{height:460px}.logo{font-size:0;gap:0}.controls{font-size:13px}.full{line-height:1.25}small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#" class="logo" aria-label="Designer, back to top"><svg viewBox="0 0 50 50" aria-hidden="true"><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(0 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(36 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(72 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(108 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(144 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(180 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(216 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(252 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(288 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(324 25 25)"/><path d="M21 17v5m8-5v5m-13 5q9 14 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Designer</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#contact">Contact ↗</a></nav>
+<header>
+<div><h1>Philip <span>Ardeljan<svg viewBox="0 0 400 26" aria-hidden="true"><path d="M3 20Q144 -4 393 10Q268 9 186 22" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span></h1>
+<p class="intro">I'm a designer with a bias towards building and shipping.</p></div>
+<div class="deck" role="group" aria-label="Recommendations">
+<div class="stack"><button class="card" aria-pressed="false" aria-label="Justin, Co-founder. Philip has taken our products to a whole new level. With a consistently friendly tone and open communication, Philip works very well with engineers, scrum masters, product owners and customer-facing staff. Philip is equally capable of two things: bringing another person's vision to life faithfully; and taking the seed of the initial idea and coming back with a much better alternative. I highly recommend Philip.">
+  <span class="spin" aria-hidden="true">
+    <span class="face"><b>“</b><span>Philip has taken our products to a whole new level.</span><small>Justin · Co-founder <i>↻</i></small></span>
+    <span class="face full"><span>Philip has taken our products to a whole new level. With a consistently friendly tone and open communication, Philip works very well with engineers, scrum masters, product owners and customer-facing staff. Philip is equally capable of two things: bringing another person's vision to life faithfully; and taking the seed of the initial idea and coming back with a much better alternative. I highly recommend Philip.</span><small>Justin · Co-founder <i>↻</i></small></span>
+  </span>
+</button>
+<button class="card" aria-pressed="false" aria-label="Sean, CTO. Philip is an exceptional product designer with a keen eye for detail and a deep understanding of user-centric design. His ability to seamlessly blend research, UX, and UI ensures intuitive and impactful solutions. A strong collaborator and problem-solver, Philip consistently delivers high-quality designs that align with both user needs and business objectives.">
+  <span class="spin" aria-hidden="true">
+    <span class="face"><b>“</b><span>Philip is an exceptional product designer with a keen eye for detail and a deep understanding of user-centric design.</span><small>Sean · CTO <i>↻</i></small></span>
+    <span class="face full"><span>Philip is an exceptional product designer with a keen eye for detail and a deep understanding of user-centric design. His ability to seamlessly blend research, UX, and UI ensures intuitive and impactful solutions. A strong collaborator and problem-solver, Philip consistently delivers high-quality designs that align with both user needs and business objectives.</span><small>Sean · CTO <i>↻</i></small></span>
+  </span>
+</button>
+<button class="card" aria-pressed="false" aria-label="Stephen, Full stack engineer. I’ve worked with Philip for 7 years and I can say that he is without doubt the best product designer I’ve ever worked with. I’ve been amazed at his attention to detail and his continued focus on making sure the end user has the best possible experience. While his specialty is design he's also capable of writing technical specifications that software engineers can easily pick up and deliver, as well as contributing to the codebase directly. He would be a great asset to any team.">
+  <span class="spin" aria-hidden="true">
+    <span class="face"><b>“</b><span>I’ve worked with Philip for 7 years and I can say that he is without doubt the best product designer I’ve ever worked with.</span><small>Stephen · Full stack engineer <i>↻</i></small></span>
+    <span class="face full"><span>I’ve worked with Philip for 7 years and I can say that he is without doubt the best product designer I’ve ever worked with. I’ve been amazed at his attention to detail and his continued focus on making sure the end user has the best possible experience. While his specialty is design he's also capable of writing technical specifications that software engineers can easily pick up and deliver, as well as contributing to the codebase directly. He would be a great asset to any team.</span><small>Stephen · Full stack engineer <i>↻</i></small></span>
+  </span>
+</button></div>
+<div class="controls"><button class="arrow" id="cardPrev" aria-label="Previous recommendation">←</button><span>Swipe · Tap to flip</span><button class="arrow" id="cardNext" aria-label="Next recommendation">→</button></div></div>
+</header>
+<section id="work"><div class="bar"><h2>Selected work</h2><div class="controls"><button class="arrow" id="workPrev" aria-label="Previous screenshot">←</button><span id="count">01 / 07</span><button class="arrow" id="workNext" aria-label="Next screenshot">→</button></div></div>
+<figure><div class="frame"><img id="shot" src="img/1 MarkMyWords - AI Upload Agent.png" alt="MarkMyWords - AI Upload Agent"></div><figcaption aria-live="polite"></figcaption></figure></section>
+<section><h2>Career</h2>
+<div class="row"><span>Head of Design at MarkMyWords</span><time>2025-Present</time></div>
+<div class="row"><span>Product Designer at Maths Pathway</span><time>2017-2025</time></div>
+<div class="row"><span>UI/UX Designer at NZX Limited</span><time>2015-2016</time></div>
+<div class="row"><span>UI/UX Designer at Saasu</span><time>2013-2015</time></div>
+<div class="cols"><div><h2>Specialities</h2><p>Product Design<br>User Interface Design<br>Prototyping &amp; Interaction Design</p></div>
+<div><h2>I'm all about</h2><p>Understanding user needs<br>Designing intuitive products<br>Collaborating with software engineers</p></div></div></section>
+<section id="writing"><h2>Writing</h2>
+<div class="row"><a href="blog/should-designers-prompt/">Should designers prompt?</a><time>21 Oct 2025</time></div>
+<div class="row"><a href="blog/airpods-dont-just-work/">AirPods don't "Just Work"</a><time>26 Jan 2022</time></div>
+<div class="row"><a href="blog/fast-design-will-kill-your-product/">Fast design will kill your product</a><time>21 Jul 2020</time></div>
+<div class="row"><a href="blog/the-future-of-design-tools-and-why-developers-should-care/">The future of design tools</a><time>17 Mar 2020</time></div>
+<div class="row"><a href="blog/15kb-of-css-is-all-youll-ever-need">15kb of CSS is all you'll ever need ⚡</a><time>17 Nov 2016</time></div></section>
+<footer id="contact"><h2>Want to have a chat?</h2><p><a href="https://x.com/philipardeljan">Reach out on Twitter (X)</a> or send me an email: <a href="mailto:philip@ardeljan.com">philip@ardeljan.com</a></p></footer>
+</main>
+<script>
+const $ = selector => document.querySelector(selector);
+const work = [
+  [
+    "img/1 MarkMyWords - AI Upload Agent.png",
+    "MarkMyWords - AI Upload Agent",
+    "Education"
+  ],
+  [
+    "img/2 Maths Pathway - Learning Platform.png",
+    "Maths Pathway - Learning Platform",
+    "Education"
+  ],
+  [
+    "img/3 NZX Limited - Trading Interface.png",
+    "NZX Limited - Trading Interface",
+    "Agriculture"
+  ],
+  [
+    "img/4 Maths Pathway - Student Platform.png",
+    "Maths Pathway - Student Platform",
+    "Education"
+  ],
+  [
+    "img/5 Maths Pathway - Learning Platform.png",
+    "Maths Pathway - Learning Platform",
+    "Education"
+  ],
+  [
+    "img/6 Loaf - SVG Tool.png",
+    "Loaf - SVG Tool",
+    "Personal"
+  ],
+  [
+    "img/7 Maths Pathway - Learning Platform.png",
+    "Maths Pathway - Learning Platform",
+    "Education"
+  ]
+];
+let slide = 0;
+function show(offset){
+  slide = (slide + offset + work.length) % work.length;
+  const [url, title, category] = work[slide];
+  $('#shot').src = url;
+  $('#shot').alt = title;
+  $('figcaption').textContent = title + ' · ' + category;
+  $('#count').textContent = String(slide+1).padStart(2,'0') + ' / 07';
+}
+$('#workPrev').onclick = () => show(-1);
+$('#workNext').onclick = () => show(1);
+show(0);
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const deck = Array.from(document.querySelectorAll('.card'), el => ({el, x:0,y:0,r:0,s:1,vx:0,vy:0,vr:0,vs:0}));
+let drag, frame;
+function render(c){
+  c.el.style.transform = 'translate('+c.x+'px,'+c.y+'px) rotate('+c.r+'deg) scale('+c.s+')';
+}
+// Integrate the spring in small steps so it settles consistently across refresh rates.
+let last;
+function tick(now){
+  let dt = Math.min((now-last)/1000,.04);
+  last = now;
+  let moving = false;
+  for(const c of deck){
+    if(c === drag?.c) continue;
+    for(const key of ['x','y','r','s']){
+      const v = 'v'+key, target = c.target[key];
+      for(let t=dt;t>0;t-=.008){
+        const step = Math.min(t,.008);
+        c[v] += ((target-c[key])*260 - c[v]*24)*step;
+        c[key] += c[v]*step;
+      }
+      if(reduced.matches || Math.abs(target-c[key])+Math.abs(c[v]) < .01){
+        c[key]=target; c[v]=0;
+      }else moving=true;
+    }
+    render(c);
+  }
+  frame = moving ? requestAnimationFrame(tick) : null;
+}
+function arrange(initial=false){
+  const spread = innerWidth < 420 ? 9 : 18;
+  deck.forEach((c,i)=>{
+    c.target={x:[0,spread,-spread][i],y:[0,-5,-7][i],r:[-3,6,-10][i],s:1};
+    c.el.style.zIndex = 3-i;
+    c.el.inert = i!==0;
+    if(i) c.el.setAttribute('aria-pressed','false');
+    if(initial){Object.assign(c,c.target);render(c)}
+  });
+  if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}
+}
+function cycle(dir){
+  if(drag) return;
+  const focus = document.activeElement === deck[0].el;
+  if(dir>0) deck.push(deck.shift()); else deck.unshift(deck.pop());
+  arrange();
+  if(focus) deck[0].el.focus({preventScroll:true});
+}
+$('#cardNext').onclick=()=>cycle(1);
+$('#cardPrev').onclick=()=>cycle(-1);
+for(const c of deck){
+  const el=c.el;
+  let moved=false;
+  el.onpointerdown=e=>{
+    if(drag || e.button!==0 || !e.isPrimary) return;
+    moved=false;
+    el.setPointerCapture(e.pointerId);
+    drag={c,id:e.pointerId,x:e.clientX,y:e.clientY,left:c.x,top:c.y,t:e.timeStamp};
+    c.vx=c.vy=c.vr=c.vs=0;
+    el.style.cursor='grabbing';
+    if(!reduced.matches){c.s=1.045;render(c)}
+  };
+  el.onpointermove=e=>{
+    if(drag?.id!==e.pointerId || drag.c!==c) return;
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(Math.hypot(dx,dy)>6) moved=true;
+    const dt=Math.max(10,e.timeStamp-drag.t);
+    c.vx=Math.max(-1200,Math.min(1200,(drag.left+dx-c.x)*1000/dt));
+    c.vy=Math.max(-1200,Math.min(1200,(drag.top+dy-c.y)*1000/dt));
+    drag.t=e.timeStamp;
+    c.x=drag.left+dx; c.y=drag.top+dy;
+    c.r=reduced.matches?0:Math.max(-18,Math.min(18,dx*.08-3+c.vx*.005));
+    render(c);
+  };
+  el.onlostpointercapture=el.onpointercancel=el.onpointerup=e=>{
+    if(drag?.id!==e.pointerId || drag.c!==c) return;
+    const dx=e.clientX-drag.x;
+    if(e.timeStamp-drag.t>80) c.vx=c.vy=0;
+    drag=null;
+    el.style.cursor='';
+    if(moved && Math.abs(dx)>72 && e.type==='pointerup') cycle(dx<0?1:-1);
+    else arrange();
+  };
+  el.onclick=e=>{
+    if(!moved || !e.detail) el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');
+  };
+  el.onkeydown=e=>{
+    if(e.key==='ArrowLeft') cycle(-1);
+    if(e.key==='ArrowRight') cycle(1);
+  };
+}
+arrange(true);
+window.addEventListener('resize',()=>arrange());
+</script>
+</body>
 </html>
