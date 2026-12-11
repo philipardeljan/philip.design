@@ -28,19 +28,17 @@ main{width:min(1040px,89%);margin:auto}
 a{color:inherit;text-underline-offset:4px}a:hover{color:var(--blue)}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:5px}
-nav,.bar,.row,small,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
-nav{padding:32px 0;font-size:15px;font-weight:550;gap:28px}
-nav a{text-decoration:none}nav a:last-child{color:var(--blue)}
-.logo{margin-right:auto;display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.04em}
-.logo svg{width:43px;transition:transform .5s}.logo:hover svg{transform:rotate(90deg)}
-header{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:52px 0 92px;gap:36px}
-h1,h2,p,figure{margin:0}h1{font-size:clamp(74px,9vw,108px);line-height:.92;letter-spacing:-.085em;font-weight:680}
-h1 span{display:block;position:relative;width:max-content}h1 svg{width:100%;position:absolute;left:3%;top:96%;color:var(--blue)}
-.intro{font-size:clamp(21px,2.3vw,27px);max-width:16em;letter-spacing:-.045em;line-height:1.32;margin-top:44px;text-wrap:balance}
+.bar,.row,small,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:96px 0 92px;gap:36px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(74px,9vw,108px);line-height:.98;letter-spacing:-.035em;font-weight:680}
+h1 span{display:block}
+.intro{font-size:clamp(21px,2.3vw,27px);max-width:16em;letter-spacing:-.045em;line-height:1.32;margin-top:28px;text-wrap:balance}
 .deck{display:grid;justify-items:center;gap:38px;min-width:0}
 .stack{display:grid;width:min(328px,86%);min-width:0;height:404px;isolation:isolate}
 .card{grid-area:1/1;min-width:0;width:100%;height:100%;position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;perspective:1100px;--paper:#ffdf78}
 .card:nth-child(2){--paper:#b8cbff}.card:nth-child(3){--paper:#ff967b}
+.card:nth-child(4){--paper:#abe5ca}.card:nth-child(5){--paper:#e0c3ff}
+.card:nth-child(6){--paper:#ffbdce}.card:nth-child(7){--paper:#a9e4f4}
 .spin,.face{position:absolute;inset:0;border-radius:20px}
 .spin{transform-style:preserve-3d;transition:transform .57s cubic-bezier(.2,.8,.2,1);box-shadow:0 2px 2px #49321720,0 10px 24px #45311820,0 1px 0 1px #49321725}
 .card[aria-pressed=true] .spin{transform:rotateY(180deg)}
@@ -53,19 +51,18 @@ small{border-top:1px solid #2224;padding-top:12px;font:600 14px Inter,Arial,sans
 h2{font-size:30px;letter-spacing:-.055em;line-height:1.2}section,footer{margin-bottom:88px;scroll-margin-top:24px}.bar{margin-bottom:24px}
 figure img{display:block;width:100%;height:100%;object-fit:contain}.frame{background:white;aspect-ratio:1.6;overflow:hidden;border-radius:16px;box-shadow:0 6px 24px #30241010,0 0 0 1px #25241220}
 figcaption{margin-top:16px;font-weight:550;letter-spacing:-.025em}time,#count{font:14px ui-monospace,monospace;color:#575751}
-.row{border-bottom:1px solid var(--line);padding:18px 0;letter-spacing:-.025em;font-size:19px}.row a{text-decoration:none}.row a:after{content:' ↗';color:var(--blue)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:60px}.cols p,footer p{margin-top:16px;line-height:1.9}footer{border-top:1px solid var(--line);padding-top:40px}footer a{color:var(--blue)}
-@media(max-width:840px){header{grid-template-columns:1fr;gap:72px;justify-items:center;padding:32px 0 64px}.intro{text-align:center;margin:38px auto 0}h1{text-align:center;font-size:clamp(60px,16vw,94px)}h1 span{margin:auto}.deck{width:100%}.stack{width:min(328px,80vw)}section{margin-bottom:64px}}
-@media(max-width:650px){nav{gap:16px;font-size:14px;padding:22px 0}.logo svg{width:34px}.row{align-items:start;flex-direction:column;gap:4px;font-size:17px}.cols{grid-template-columns:1fr;margin-top:40px}h2{font-size:25px}.controls{gap:10px}.face{padding:20px;font-size:25px}.card:first-child .face:not(.full){font-size:34px}.full{font-size:14px;padding:16px}.stack{height:400px}.frame{border-radius:9px}}
-@media(max-width:370px){.stack{height:460px}.logo{font-size:0;gap:0}.controls{font-size:13px}.full{line-height:1.25}small{font-size:12px}}
+.row{border-bottom:1px solid var(--line);padding:18px 0;letter-spacing:-.025em;font-size:19px}.row a{text-decoration:none}#writing .row:last-child{border-bottom:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:60px}.cols p,footer p{margin-top:16px;line-height:1.9}footer a{color:var(--blue)}
+@media(max-width:840px){header{grid-template-columns:1fr;gap:72px;justify-items:center;padding:56px 0 64px}.intro{text-align:center;margin:24px auto 0}h1{text-align:center;font-size:clamp(60px,16vw,94px)}.deck{width:100%}.stack{width:min(328px,80vw)}section{margin-bottom:64px}}
+@media(max-width:650px){.row{align-items:start;flex-direction:column;gap:4px;font-size:17px}.cols{grid-template-columns:1fr;margin-top:40px}h2{font-size:25px}.controls{gap:10px}.face{padding:20px;font-size:25px}.card:first-child .face:not(.full){font-size:34px}.full{font-size:14px;padding:16px}.stack{height:400px}.frame{border-radius:9px}}
+@media(max-width:370px){.stack{height:460px}.controls{font-size:13px}.full{line-height:1.25}small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<nav><a href="#" class="logo" aria-label="Designer, back to top"><svg viewBox="0 0 50 50" aria-hidden="true"><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(0 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(36 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(72 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(108 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(144 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(180 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(216 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(252 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(288 25 25)"/><ellipse cx="25" cy="14" rx="7.5" ry="13" fill="#ff764a" transform="rotate(324 25 25)"/><path d="M21 17v5m8-5v5m-13 5q9 14 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Designer</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#contact">Contact ↗</a></nav>
 <header>
-<div><h1>Philip <span>Ardeljan<svg viewBox="0 0 400 26" aria-hidden="true"><path d="M3 20Q144 -4 393 10Q268 9 186 22" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span></h1>
+<div><h1>Philip <span>Ardeljan</span></h1>
 <p class="intro">I'm a designer with a bias towards building and shipping.</p></div>
 <div class="deck" role="group" aria-label="Recommendations">
 <div class="stack"><button class="card" aria-pressed="false" aria-label="Justin, Co-founder. Philip has taken our products to a whole new level. With a consistently friendly tone and open communication, Philip works very well with engineers, scrum masters, product owners and customer-facing staff. Philip is equally capable of two things: bringing another person's vision to life faithfully; and taking the seed of the initial idea and coming back with a much better alternative. I highly recommend Philip.">
@@ -84,6 +81,30 @@ figcaption{margin-top:16px;font-weight:550;letter-spacing:-.025em}time,#count{fo
   <span class="spin" aria-hidden="true">
     <span class="face"><b>“</b><span>I’ve worked with Philip for 7 years and I can say that he is without doubt the best product designer I’ve ever worked with.</span><small>Stephen · Full stack engineer <i>↻</i></small></span>
     <span class="face full"><span>I’ve worked with Philip for 7 years and I can say that he is without doubt the best product designer I’ve ever worked with. I’ve been amazed at his attention to detail and his continued focus on making sure the end user has the best possible experience. While his specialty is design he's also capable of writing technical specifications that software engineers can easily pick up and deliver, as well as contributing to the codebase directly. He would be a great asset to any team.</span><small>Stephen · Full stack engineer <i>↻</i></small></span>
+  </span>
+</button>
+<button class="card" aria-pressed="false" aria-label="Komal, Software engineer. As an engineer, working with Philip has been amazing. He understands the need to balance technical complexity with business goals. Philip has been able to help me as a software engineer to solve complex CSS challenges as well.">
+  <span class="spin" aria-hidden="true">
+    <span class="face"><b>“</b><span>He understands the need to balance technical complexity with business goals.</span><small>Komal · Software engineer <i>↻</i></small></span>
+    <span class="face full"><span>As an engineer, working with Philip has been amazing. He understands the need to balance technical complexity with business goals. Philip has been able to help me as a software engineer to solve complex CSS challenges as well.</span><small>Komal · Software engineer <i>↻</i></small></span>
+  </span>
+</button>
+<button class="card" aria-pressed="false" aria-label="Richard, Co-founder. Philip excels in creating user-focused, visually compelling designs. His expertise in UX and UI, combined with strong research skills and collaborative spirit, ensures innovative solutions that drive business success and enhance user experiences.">
+  <span class="spin" aria-hidden="true">
+    <span class="face"><b>“</b><span>Philip excels in creating user-focused, visually compelling designs.</span><small>Richard · Co-founder <i>↻</i></small></span>
+    <span class="face full"><span>Philip excels in creating user-focused, visually compelling designs. His expertise in UX and UI, combined with strong research skills and collaborative spirit, ensures innovative solutions that drive business success and enhance user experiences.</span><small>Richard · Co-founder <i>↻</i></small></span>
+  </span>
+</button>
+<button class="card" aria-pressed="false" aria-label="Dylan, Software engineer. Philip is a talented product designer that I’ve worked with for 7 years. He combines innovative thinking with practical solutions, delivering designs that are both beautiful and functional. His focus on ensuring that all solutions meet the needs of the end user has been invaluable and has delivered excellent results. Philip’s collaborative nature and attention to detail make him an invaluable asset. He creates engaging and intuitive experiences for the user and I highly recommend him for any opportunity.">
+  <span class="spin" aria-hidden="true">
+    <span class="face"><b>“</b><span>He combines innovative thinking with practical solutions, delivering designs that are both beautiful and functional.</span><small>Dylan · Software engineer <i>↻</i></small></span>
+    <span class="face full"><span>Philip is a talented product designer that I’ve worked with for 7 years. He combines innovative thinking with practical solutions, delivering designs that are both beautiful and functional. His focus on ensuring that all solutions meet the needs of the end user has been invaluable and has delivered excellent results. Philip’s collaborative nature and attention to detail make him an invaluable asset. He creates engaging and intuitive experiences for the user and I highly recommend him for any opportunity.</span><small>Dylan · Software engineer <i>↻</i></small></span>
+  </span>
+</button>
+<button class="card" aria-pressed="false" aria-label="Geoff, Software engineer. Philip is an exceptional product designer with a keen eye for detail and innovative solutions. His user-centric approach consistently delivers outstanding results, blending aesthetics with functionality. A collaborative professional, Philip excels at turning complex ideas into elegant, impactful designs.">
+  <span class="spin" aria-hidden="true">
+    <span class="face"><b>“</b><span>A collaborative professional, Philip excels at turning complex ideas into elegant, impactful designs.</span><small>Geoff · Software engineer <i>↻</i></small></span>
+    <span class="face full"><span>Philip is an exceptional product designer with a keen eye for detail and innovative solutions. His user-centric approach consistently delivers outstanding results, blending aesthetics with functionality. A collaborative professional, Philip excels at turning complex ideas into elegant, impactful designs.</span><small>Geoff · Software engineer <i>↻</i></small></span>
   </span>
 </button></div>
 <div class="controls"><button class="arrow" id="cardPrev" aria-label="Previous recommendation">←</button><span>Swipe · Tap to flip</span><button class="arrow" id="cardNext" aria-label="Next recommendation">→</button></div></div>
@@ -189,11 +210,13 @@ function tick(now){
 function arrange(initial=false){
   const spread = innerWidth < 420 ? 9 : 18;
   deck.forEach((c,i)=>{
-    c.target={x:[0,spread,-spread][i],y:[0,-5,-7][i],r:[-3,6,-10][i],s:1};
-    c.el.style.zIndex = 3-i;
+    const slot = Math.min(i,2);
+    c.target={x:[0,spread,-spread][slot],y:[0,-5,-7][slot],r:[-3,6,-10][slot],s:1};
+    c.el.style.visibility = i < 3 ? 'visible' : 'hidden';
+    c.el.style.zIndex = deck.length-i;
     c.el.inert = i!==0;
     if(i) c.el.setAttribute('aria-pressed','false');
-    if(initial){Object.assign(c,c.target);render(c)}
+    if(initial || i >= 3){Object.assign(c,c.target);render(c)}
   });
   if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}
 }
