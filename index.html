@@ -34,12 +34,14 @@ h1,h2,p,figure{margin:0}h1{font-size:clamp(74px,9vw,108px);line-height:.98;lette
 h1 span{display:block}
 .intro{font-size:clamp(21px,2.3vw,27px);max-width:16em;letter-spacing:-.045em;line-height:1.32;margin-top:28px;text-wrap:balance}
 .deck{display:grid;justify-items:center;gap:38px;min-width:0}
-.stack{display:grid;width:min(328px,86%);min-width:0;height:404px;isolation:isolate}
-.card{grid-area:1/1;min-width:0;width:100%;height:100%;position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;perspective:1100px;--paper:#ffdf78}
+.stack{display:grid;width:min(328px,86%);min-width:0;min-height:404px;isolation:isolate}
+.card{grid-area:1/1;align-self:stretch;grid-template-columns:minmax(0,1fr);min-width:0;width:100%;display:grid;position:relative;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;perspective:1100px;--paper:#ffdf78}
 .card:nth-child(2){--paper:#b8cbff}.card:nth-child(3){--paper:#ff967b}
 .card:nth-child(4){--paper:#abe5ca}.card:nth-child(5){--paper:#e0c3ff}
 .card:nth-child(6){--paper:#ffbdce}.card:nth-child(7){--paper:#a9e4f4}
-.spin,.face{position:absolute;inset:0;border-radius:20px}
+.spin,.face{grid-area:1/1;min-width:0;border-radius:20px}
+.spin{display:grid;grid-template-columns:minmax(0,1fr)}
+.face{gap:14px;-webkit-backface-visibility:hidden}
 .spin{transform-style:preserve-3d;transition:transform .57s cubic-bezier(.2,.8,.2,1);box-shadow:0 2px 2px #49321720,0 10px 24px #45311820,0 1px 0 1px #49321725}
 .card[aria-pressed=true] .spin{transform:rotateY(180deg)}
 .face{background:var(--paper);backface-visibility:hidden;display:flex;flex-direction:column;text-align:left;padding:26px;justify-content:space-between;font:27px/1.1 Georgia,serif;letter-spacing:-.035em;box-shadow:inset 0 0 0 1px #fff5}
@@ -49,7 +51,8 @@ small{border-top:1px solid #2224;padding-top:12px;font:600 14px Inter,Arial,sans
 .controls{font-size:14px;letter-spacing:-.02em;gap:16px}
 .arrow{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #24242345;border-radius:50%;font:22px Arial;background:#fff9;transition:.2s}.arrow:hover{background:var(--ink);color:white}.arrow:active{transform:scale(.9)}
 h2{font-size:30px;letter-spacing:-.055em;line-height:1.2}section,footer{margin-bottom:88px;scroll-margin-top:24px}.bar{margin-bottom:24px}
-figure img{display:block;width:100%;height:100%;object-fit:contain}.frame{background:white;aspect-ratio:1.8;position:relative;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden;border-radius:16px;box-shadow:0 6px 24px #30241010,0 0 0 1px #25241220}
+figure img{display:block;width:100%;height:auto}
+.frame{position:relative;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden;overflow:clip;border-radius:16px;box-shadow:0 6px 24px #30241010,0 0 0 1px #25241220}
 figcaption{margin-top:16px;font-weight:550;letter-spacing:-.025em}time,#count{font:14px ui-monospace,monospace;color:#575751}
 .row{border-bottom:1px solid var(--line);padding:18px 0;letter-spacing:-.025em;font-size:19px}.row a{color:var(--blue);text-decoration:none}.row a:hover,.row a:focus-visible{text-decoration:underline}
 details{border-bottom:1px solid var(--line)}
@@ -64,15 +67,81 @@ details p strong{display:block;font-size:14px;margin-bottom:6px}#writing .row:la
 .cols>div{padding:clamp(20px,3vw,34px);border-radius:20px;border:1px solid #322d191a;background:#fff3c9;box-shadow:0 3px 0 #372e160c}
 .cols>div+div{background:#e2eaff}
 .cols h2{font-size:clamp(24px,3vw,30px)}
-.track{position:absolute;inset:0;display:flex;width:100%;height:100%;transform:translateX(-100%)}
-.frame img{pointer-events:none;flex:0 0 100%;min-width:0}.frame:active{cursor:grabbing}
-@media(max-width:760px){.cols{grid-template-columns:1fr;gap:16px}}
-@media(max-width:390px){#work .bar{gap:6px}#work h2{font-size:21px}#work .controls{gap:4px}#count{font-size:12px}}
-@media(max-width:345px){#count{display:none}}
+.track{position:relative;width:100%;transform:translateX(-100%)}
+/* The active image sets the frame height. Adjacent slides stay ready for a swipe. */
+.track img:nth-child(2){position:relative;left:100%}
+.track img:first-child,.track img:last-child{position:absolute;top:0;left:0}
+.track img:last-child{left:200%}
+.track img:nth-child(2){aspect-ratio:auto 8/5}
+.frame img{pointer-events:none;min-width:0}.frame:active{cursor:grabbing}
 .cols p,footer p{margin-top:16px;line-height:1.9}footer a{color:var(--blue)}
-@media(max-width:840px){header{grid-template-columns:1fr;gap:72px;justify-items:center;padding:56px 0 64px}.intro{text-align:center;margin:24px auto 0}h1{text-align:center;font-size:clamp(60px,16vw,94px)}.deck{width:100%}.stack{width:min(328px,80vw)}section{margin-bottom:64px}}
-@media(max-width:650px){.row{align-items:start;flex-direction:column;gap:4px;font-size:17px}.cols{grid-template-columns:1fr;margin-top:40px}h2{font-size:25px}.controls{gap:10px}.face{padding:20px;font-size:25px}.card:first-child .face:not(.full){font-size:34px}.full{font-size:14px;padding:16px}.stack{height:400px}.frame{border-radius:9px}}
-@media(max-width:370px){.stack{height:460px}.controls{font-size:13px}.full{line-height:1.25}small{font-size:12px}}
+time,#count{white-space:nowrap}
+header>*,.cols>*,.row>*{min-width:0}
+footer,.row,.face,.cols{overflow-wrap:anywhere}
+@media(max-width:1100px){
+  main{width:91%}
+  header{padding:64px 0;gap:24px;grid-template-columns:1fr 1fr}
+  h1{font-size:9.4vw}
+  .intro{font-size:clamp(20px,2.45vw,26px);margin-top:22px}
+  section,footer{margin-bottom:64px}
+  .deck{gap:32px}
+  .stack{width:min(328px,88%)}
+  .face{padding:20px}
+  .full{padding:17px}
+  .cols{gap:16px;margin-top:40px}
+  .cols p{line-height:1.7}
+  .row{font-size:18px}
+}
+@media(max-width:850px){
+  .cols>div{padding:20px}
+  .cols p{font-size:15px}
+  .face:not(.full){font-size:24px}
+  .card:first-child .face:not(.full){font-size:33px}
+  small{font-size:13px}
+  .full{padding:16px}
+  .controls{gap:10px}
+  .bar{margin-bottom:16px}
+  h2{font-size:26px}
+}
+@media(max-width:739px){
+  main{width:calc(100% - clamp(32px,10vw,64px))}
+  header{grid-template-columns:1fr;gap:50px;justify-items:center;padding:clamp(32px,8vw,52px) 0 48px}
+  h1{text-align:center;font-size:min(16vw,82px)}
+  .intro{text-align:center;font-size:clamp(18px,5vw,22px);margin:18px auto 0;line-height:1.38}
+  .deck{width:100%;gap:30px}
+  .stack{width:min(328px,81vw);min-height:365px}
+  section,footer{margin-bottom:48px}
+  .frame{border-radius:11px}
+  figcaption{margin-top:12px;font-size:14px;line-height:1.45;text-wrap:pretty}
+  .cols{grid-template-columns:1fr;margin-top:30px;gap:16px}
+  .cols>div{border-radius:16px;padding:22px}
+  .cols p{font-size:1rem;margin-top:12px}
+  .row{padding:16px 0;font-size:17px}
+  footer{padding-bottom:env(safe-area-inset-bottom)}
+  footer p{line-height:1.6;text-wrap:pretty}
+}
+@media(max-width:580px){
+  .row{align-items:flex-start;flex-direction:column;gap:5px;line-height:1.4}
+  summary.row{padding-right:30px}
+  summary:after{right:3px}
+  details p{padding-bottom:18px}
+  time{font-size:13px}
+  .bar{gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  #work .controls{gap:6px}
+  #count{font-size:12px}
+  h2{font-size:clamp(22px,5.8vw,25px)}
+  #writing a{display:block;width:100%}
+  #writing .row{position:relative}
+  #writing a:after{content:'';position:absolute;inset:0}
+}
+@media(max-width:365px){
+  #count{display:none}
+  .face{padding:15px}
+  .face:not(.full){font-size:22px}
+  .card:first-child .face:not(.full){font-size:30px}
+  small{font-size:12px;gap:5px}
+  .cols>div{padding:18px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -300,10 +369,11 @@ function tick(now){
   frame = moving ? requestAnimationFrame(tick) : null;
 }
 function arrange(initial=false){
-  const spread = innerWidth < 420 ? 9 : 18;
+  const spread = innerWidth < 420 ? 6 : innerWidth < 960 ? 10 : 18;
+  const angles = innerWidth < 960 ? [-2,4,-6] : [-3,6,-10];
   deck.forEach((c,i)=>{
     const slot = Math.min(i,2);
-    c.target={x:[0,spread,-spread][slot],y:[0,-5,-7][slot],r:[-3,6,-10][slot],s:1};
+    c.target={x:[0,spread,-spread][slot],y:[0,-5,-7][slot],r:angles[slot],s:1};
     c.el.style.visibility = i < 3 ? 'visible' : 'hidden';
     c.el.style.zIndex = deck.length-i;
     c.el.inert = i!==0;
@@ -351,7 +421,7 @@ for(const c of deck){
     if(e.timeStamp-drag.t>80) c.vx=c.vy=0;
     drag=null;
     el.style.cursor='';
-    if(moved && Math.abs(dx)>72 && e.type==='pointerup') cycle(dx<0?1:-1);
+    if(moved && Math.abs(dx)>Math.min(72,el.clientWidth*.19) && e.type==='pointerup') cycle(dx<0?1:-1);
     else arrange();
   };
   el.onclick=e=>{
