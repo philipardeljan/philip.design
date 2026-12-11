@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <base href="/">
+        <script>
+         (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+             (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+                                  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+         })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+         ga('create','UA-54702241-1','auto');
+         ga('send','pageview');
+        </script>
+
+        <link rel="shortcut icon" href="favicon.ico">
+        <title>Philip Ardeljan is a designer</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+        <meta charset="UTF-8">
+
+        <style>
+
+         *{
+             -webkit-font-smoothing:antialiased;
+             margin:0;
+             padding:0;
+             box-sizing:border-box;
+             letter-spacing:-0.3px;
+         }
+
+         body{
+             font-family:"Inter",sans-serif;
+             background:#ffffff;
+             color:#7B7B7B;
+             line-height:1.6;
+         }
+
+         .container{
+             max-width:650px;
+             margin:0 auto;
+             padding:0 2rem;
+         }
+
+         /* Header */
+
+         .header{
+             padding:6rem 0 1rem;
+         }
+
+         .header h1{
+             font-size:2rem;
+             font-weight:700;
+             margin-bottom:.25rem;
+             color:#000;
+         }
+
+         .subtitle{
+             font-size:1.2rem;
+             color:#777;
+             margin-top:-.5rem;
+         }
+
+         .intro{
+             font-size:1.05rem;
+             color:#555;
+             font-weight:400;
+             margin-top:1rem;
+         }
+
+         /* Section titles */
+
+         .section-title{
+             font-size:1.1rem;
+             font-weight:700;
+             margin-bottom:.5rem;
+             color:#000;
+         }
+
+         /* Career */
+
+         .career-section{
+             margin:3rem 0;
+         }
+
+         .career-item{
+             display:flex;
+             justify-content:space-between;
+             align-items:flex-start;
+             padding:0 0 .6rem;
+             font-size:.95rem;
+             color:#999;
+         }
+
+         .career-date{
+             white-space:nowrap;
+             margin-left:2rem;
+         }
+
+         /* Two column */
+
+         .two-column{
+             display:grid;
+             grid-template-columns:1fr 1fr;
+             gap:3rem;
+             margin:3rem 0;
+         }
+
+         .list-items{
+             list-style:none;
+         }
+
+         .list-items li{
+             margin-bottom:.5rem;
+             font-size:.95rem;
+             color:#999;
+         }
+
+         /* Premium Badges */
+
+         .badge{
+             font-size:.72rem;
+             font-weight:500;
+             padding:4px 10px;
+             border-radius:999px;
+             display:inline-flex;
+             align-items:center;
+             justify-content:center;
+             border:1px solid rgba(0,0,0,0.06);
+             background:rgba(255,255,255,0.8);
+             backdrop-filter:blur(6px);
+             box-shadow:
+                 0 1px 1px rgba(0,0,0,0.04),
+                 0 2px 6px rgba(0,0,0,0.04);
+             white-space:nowrap;
+             letter-spacing:.2px;
+             max-width: 90px;
+         }
+
+         /* Category styles */
+
+         .badge-education{
+             background:rgba(60,120,255,0.08);
+             color:#2f5edc;
+             border-color:rgba(60,120,255,0.15);
+         }
+
+         .badge-finance{
+             background:rgba(46,160,90,0.08);
+             color:#1f7a4a;
+             border-color:rgba(46,160,90,0.15);
+         }
+
+         .badge-accounting{
+             background:rgba(255,140,60,0.08);
+             color:#b05a1f;
+             border-color:rgba(255,140,60,0.15);
+         }
+
+         .badge-personal{
+             background:rgba(130,90,255,0.08);
+             color:#6a46d4;
+             border-color:rgba(130,90,255,0.15);
+         }
+
+         /* Two column */
+
+         .two-column{
+             display:grid;
+             grid-template-columns:1fr 1fr;
+             gap:3rem;
+             margin:3rem 0 6rem;
+         }
+
+         .list-items{
+             list-style:none;
+         }
+
+         .list-items li{
+             margin-bottom:.5rem;
+             font-size:.95rem;
+             color:#999;
+         }
+
+         /* Carousel */
+
+         .carousel-section{
+             margin:3rem 0 6rem;
+             text-align:center;
+         }
+
+         .work-carousel-container{
+             position:relative;
+             margin:3rem auto;
+             padding:0 1rem;
+         }
+
+         .work-carousel{
+             display:flex;
+             flex-direction:column;
+             align-items:center;
+         }
+
+         .work-carousel-content{
+             position:relative;
+             width:100%;
+             margin-bottom:1.5rem;
+         }
+
+         .work-item-content{
+             width:100%;
+             opacity:0;
+             position:absolute;
+             top:0;
+             left:0;
+             transition:opacity .35s ease;
+             pointer-events:none;
+         }
+
+         .work-item-content.active{
+             opacity:1;
+             position:relative;
+             pointer-events:auto;
+         }
+
+         .work-screenshot{
+             width:100%;
+             max-width:900px;
+             vertical-align:middle;
+             border-radius:14px;
+             border:1px solid #e5e5e5;
+         }
+
+         .work-caption{
+             display:flex;
+             align-items:center;
+             justify-content:space-between;
+             width:100%;
+             max-width:900px;
+             margin:0 auto;
+         }
+
+         .work-title{
+             font-size:.95rem;
+             color:#888;
+             display:flex;
+             align-items:center;
+             gap:8px;
+             justify-content:center;
+         }
+
+         /* Carousel buttons */
+
+         .carousel-nav{
+             background:rgba(255,255,255,.9);
+             border:1px solid #e5e5e5;
+             color:#333;
+             font-size:1.2rem;
+             padding:.5rem .75rem;
+             cursor:pointer;
+             border-radius:8px;
+             min-width:44px;
+             height:44px;
+             display:flex;
+             align-items:center;
+             justify-content:center;
+             transition:.2s;
+         }
+
+         .carousel-nav:hover{
+             background:#fff;
+             box-shadow:0 6px 14px rgba(0,0,0,.08);
+         }
+
+         /* Writing */
+
+         .writing-section{
+             margin:3rem 0;
+         }
+
+         .writing-item{
+             display:flex;
+             justify-content:space-between;
+             padding:.5rem 0;
+         }
+
+         .writing-date{
+             font-size:.95rem;
+             margin-right:2rem;
+             opacity:.8;
+             min-width:100px;
+         }
+
+         .writing-title a{
+             color:#999;
+             text-decoration:underline;
+         }
+
+         .writing-title a:hover{
+             color:#000;
+         }
+
+         /* Contact */
+
+         .contact-section{
+             margin:6rem 0 8rem;
+         }
+
+         .contact-link{
+             color:#999;
+             text-decoration:underline;
+         }
+
+         .contact-link:hover{
+             color:#000;
+         }
+
+         /* Mobile */
+
+         @media (max-width:768px){
+
+             .container{
+                 padding:0 1rem;
+             }
+
+             .header h1{
+                 font-size:1.75rem;
+             }
+
+             .two-column{
+                 grid-template-columns:1fr;
+                 gap:2rem;
+             }
+
+             .header{ padding:3rem 0 0; }
+             .career-item, .writing-item{
+                 flex-direction:column;
+                 gap:0;
+                 padding:0 0 1rem;
+             }
+             .career-date, .writing-date{
+                 margin:0;
+                 font-size:.875rem;
+             }
+             .career-section, .two-column, .carousel-section,
+             .work-carousel-container, .writing-section{ margin:2.5rem auto; }
+             .work-carousel-content{ margin-bottom:1rem; }
+             .work-caption{ gap:.5rem; }
+             .work-title{
+                 flex-direction:column;
+                 gap:.25rem;
+                 line-height:1.4;
+                 min-width:0;
+                 overflow-wrap:anywhere;
+             }
+             .contact-section{
+                 margin:2.5rem 0 4rem;
+                 overflow-wrap:anywhere;
+             }
+         }
+
+        </style>
+    </head>
+
+    <body>
+
+        <div class="container">
+
+            <header class="header">
+                <h1>Philip Ardeljan</h1>
+                <p class="subtitle">Designer</p>
+                <p class="intro">I'm a designer with a bias towards building and shipping.</p>
+            </header>
+
+            <section class="career-section">
+
+                <h2 class="section-title">Career</h2>
+
+                <div class="career-item">
+                    <span>Head of Design at MarkMyWords</span>
+                    <span class="career-date">2025-Present</span>
+                </div>
+
+                <div class="career-item">
+                    <span>Product Designer at Maths Pathway</span>
+                    <span class="career-date">2017-2025</span>
+                </div>
+
+                <div class="career-item">
+                    <span>UI/UX Designer at NZX Limited</span>
+                    <span class="career-date">2015-2016</span>
+                </div>
+
+                <div class="career-item">
+                    <span>UI/UX Designer at Saasu</span>
+                    <span class="career-date">2013-2015</span>
+                </div>
+
+            </section>
+
+            <div class="two-column">
+
+                <section>
+                    <h2 class="section-title">Specialities</h2>
+                    <ul class="list-items">
+                        <li>Product Design</li>
+                        <li>User Interface Design</li>
+                        <li>Prototyping & Interaction Design</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="section-title">I'm all about:</h2>
+                    <ul class="list-items">
+                        <li>Understanding user needs</li>
+                        <li>Designing intuitive products</li>
+                        <li>Collaborating with software engineers</li>
+                    </ul>
+                </section>
+
+            </div>
+
+        </div>
+
+        <section class="carousel-section">
+
+            <div class="work-carousel-container">
+
+                <div class="work-carousel">
+
+                    <div class="work-carousel-content" id="workCarouselContent">
+
+                        <div class="work-item-content active">
+                            <img src="img/1 MarkMyWords - AI Upload Agent.png" alt="MarkMyWords - AI Upload Agent" class="work-screenshot">
+                        </div>
+
+                        <div class="work-item-content">
+                            <img src="img/2 Maths Pathway - Learning Platform.png" alt="Maths Pathway - Learning Platform" class="work-screenshot">
+                        </div>
+
+                        <div class="work-item-content">
+                            <img src="img/3 NZX Limited - Trading Interface.png" alt="NZX Limited - Trading Interface" class="work-screenshot">
+                        </div>
+
+                        <div class="work-item-content">
+                            <img src="img/4 Maths Pathway - Student Platform.png" alt="Maths Pathway - Student Platform" class="work-screenshot">
+                        </div>
+
+                        <div class="work-item-content">
+                            <img src="img/5 Maths Pathway - Learning Platform.png" alt="Maths Pathway - Learning Platform" class="work-screenshot">
+                        </div>
+
+                        <div class="work-item-content">
+                            <img src="img/6 Loaf - SVG Tool.png" alt="Loaf - SVG Tool" class="work-screenshot">
+                        </div>
+
+                        <div class="work-item-content">
+                            <img src="img/7 Maths Pathway - Learning Platform.png" alt="Maths Pathway - Learning Platform" class="work-screenshot">
+                        </div>
+
+                    </div>
+
+                    <div class="work-caption">
+
+                        <button class="carousel-nav prev" aria-label="Previous screenshot" onclick="previousWork()">‹</button>
+
+                        <p class="work-title" id="workTitle" aria-live="polite"></p>
+
+                        <button class="carousel-nav next" aria-label="Next screenshot" onclick="nextWork()">›</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="container">
+
+            <section class="writing-section">
+
+                <h2 class="section-title">Writing</h2>
+
+                <div class="writing-item">
+                    <span class="writing-date">21 Oct 2025</span>
+                    <span class="writing-title"><a href="blog/should-designers-prompt/">Should designers prompt?</a></span>
+                </div>
+
+                <div class="writing-item">
+                    <span class="writing-date">26 Jan 2022</span>
+                    <span class="writing-title"><a href="blog/airpods-dont-just-work/">AirPods don't "Just Work"</a></span>
+                </div>
+
+                <div class="writing-item">
+                    <span class="writing-date">21 Jul 2020</span>
+                    <span class="writing-title"><a href="blog/fast-design-will-kill-your-product/">Fast design will kill your product</a></span>
+                </div>
+
+                <div class="writing-item">
+                    <span class="writing-date">17 Mar 2020</span>
+                    <span class="writing-title"><a href="blog/the-future-of-design-tools-and-why-developers-should-care/">The future of design tools</a></span>
+                </div>
+
+                <div class="writing-item">
+                    <span class="writing-date">17 Nov 2016</span>
+                    <span class="writing-title"><a href="blog/15kb-of-css-is-all-youll-ever-need">15kb of CSS is all you'll ever need ⚡</a></span>
+                </div>
+
+            </section>
+
+            <section class="contact-section">
+
+                <h2 class="section-title">Want to have a chat?</h2>
+
+                <p>
+                    <a class="contact-link" href="https://x.com/philipardeljan">Reach out on Twitter (X)</a>
+                    or send me an email: philip@ardeljan.com
+                </p>
+
+            </section>
+
+        </div>
+
+        <script>
+
+         let currentWorkIndex=0;
+
+         const workItems=[
+             {title:"MarkMyWords, AI Upload Agent",category:"Education",class:"badge-education"},
+             {title:"Maths Pathway, Learning Platform",category:"Education",class:"badge-education"},
+             {title:"NZX Limited, Trading Interface",category:"Agriculture",class:"badge-finance"},
+             {title:"Maths Pathway, Student Platform",category:"Education",class:"badge-education"},
+             {title:"Maths Pathway, Learning Platform",category:"Education",class:"badge-education"},
+             {title:"Loaf, SVG Tool",category:"Personal",class:"badge-personal"},
+             {title:"Maths Pathway, Learning Platform",category:"Education",class:"badge-education"}
+         ];
+
+         function nextWork(){
+             currentWorkIndex=(currentWorkIndex+1)%workItems.length;
+             updateWorkCarousel();
+         }
+
+         function previousWork(){
+             currentWorkIndex=(currentWorkIndex-1+workItems.length)%workItems.length;
+             updateWorkCarousel();
+         }
+
+         function updateWorkCarousel(){
+
+             const items=document.querySelectorAll('#workCarouselContent .work-item-content');
+             const title=document.getElementById('workTitle');
+
+             items.forEach((item,index)=>{
+                 item.setAttribute('aria-hidden', index !== currentWorkIndex);
+                 if(index===currentWorkIndex){
+                     item.classList.add('active');
+                 }else{
+                     item.classList.remove('active');
+                 }
+             });
+
+             const work=workItems[currentWorkIndex];
+
+             title.innerHTML=
+                 `${work.title}<span class="badge ${work.class}">${work.category}</span>`;
+
+         }
+
+         updateWorkCarousel();
+
+        </script>
+
+    </body>
+</html>
