@@ -11,7 +11,7 @@
         </script>
 
         <link rel="shortcut icon" href="favicon.ico">
-        <title>Philip Ardeljan is a product designer</title>
+        <title>Philip Ardeljan is a product builder</title>
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,10 +57,10 @@
          }
 
          .subtitle{
-             font-size:1.2rem;
-             color:#999;
+             font-size:1.05rem;
+             color:#555;
              font-weight:400;
-             margin-top:-1rem;
+             margin-top:.5rem;
          }
 
          /* Section titles */
@@ -87,73 +87,9 @@
              color:#999;
          }
 
-         .career-role{
-             display:flex;
-             align-items:center;
-             gap:10px;
-             flex-wrap:wrap;
-         }
-
          .career-date{
              white-space:nowrap;
              margin-left:2rem;
-         }
-
-         .career-left{
-             display:grid;
-             grid-template-columns:105px auto; /* fixed badge width + role */
-             align-items:center;
-         }
-
-         .career-role{
-             display:block;
-         }
-
-         /* Premium Badges */
-
-         .badge{
-             font-size:.72rem;
-             font-weight:500;
-             padding:4px 10px;
-             border-radius:999px;
-             display:inline-flex;
-             align-items:center;
-             justify-content:center;
-             border:1px solid rgba(0,0,0,0.06);
-             background:rgba(255,255,255,0.8);
-             backdrop-filter:blur(6px);
-             box-shadow:
-                 0 1px 1px rgba(0,0,0,0.04),
-                 0 2px 6px rgba(0,0,0,0.04);
-             white-space:nowrap;
-             letter-spacing:.2px;
-             max-width: 90px;
-         }
-
-         /* Category styles */
-
-         .badge-education{
-             background:rgba(60,120,255,0.08);
-             color:#2f5edc;
-             border-color:rgba(60,120,255,0.15);
-         }
-
-         .badge-finance{
-             background:rgba(46,160,90,0.08);
-             color:#1f7a4a;
-             border-color:rgba(46,160,90,0.15);
-         }
-
-         .badge-accounting{
-             background:rgba(255,140,60,0.08);
-             color:#b05a1f;
-             border-color:rgba(255,140,60,0.15);
-         }
-
-         .badge-personal{
-             background:rgba(130,90,255,0.08);
-             color:#6a46d4;
-             border-color:rgba(130,90,255,0.15);
          }
 
          /* Two column */
@@ -162,7 +98,7 @@
              display:grid;
              grid-template-columns:1fr 1fr;
              gap:3rem;
-             margin:3rem 0 6rem;
+             margin:3rem 0;
          }
 
          .list-items{
@@ -173,95 +109,6 @@
              margin-bottom:.5rem;
              font-size:.95rem;
              color:#999;
-         }
-
-         /* Carousel */
-
-         .carousel-section{
-             margin:3rem 0 6rem;
-             text-align:center;
-         }
-
-         .work-carousel-container{
-             position:relative;
-             margin:3rem auto;
-             padding:0 1rem;
-         }
-
-         .work-carousel{
-             display:flex;
-             flex-direction:column;
-             align-items:center;
-         }
-
-         .work-carousel-content{
-             position:relative;
-             width:100%;
-             margin-bottom:1.5rem;
-         }
-
-         .work-item-content{
-             width:100%;
-             opacity:0;
-             position:absolute;
-             top:0;
-             left:0;
-             transition:opacity .35s ease;
-             pointer-events:none;
-         }
-
-         .work-item-content.active{
-             opacity:1;
-             position:relative;
-             pointer-events:auto;
-         }
-
-         .work-screenshot{
-             width:100%;
-             max-width:900px;
-             border-radius:14px;
-             border:1px solid #e5e5e5;
-         }
-
-         .work-caption{
-             display:flex;
-             align-items:center;
-             justify-content:space-between;
-             width:100%;
-             max-width:900px;
-             margin:0 auto;
-         }
-
-         .work-title{
-             font-size:.95rem;
-             color:#888;
-             display:flex;
-             align-items:center;
-             gap:8px;
-             justify-content:center;
-         }
-
-         /* Carousel buttons */
-
-         .carousel-nav{
-             background:rgba(255,255,255,.9);
-             border:1px solid #e5e5e5;
-             color:#333;
-             font-size:1.2rem;
-             padding:.5rem .75rem;
-             cursor:pointer;
-             border-radius:8px;
-             min-width:80px;
-             height:40px;
-             display:flex;
-             align-items:center;
-             justify-content:center;
-             transition:.2s;
-         }
-
-         .carousel-nav:hover{
-             background:#fff;
-             box-shadow:0 6px 14px rgba(0,0,0,.08);
          }
 
          /* Writing */
@@ -330,33 +177,6 @@
                  margin-bottom: 1rem;
              }
 
-             .career-date{
-                 margin-left:.25rem;
-             }
-
-             .career-left{
-                 grid-template-columns:auto; /* stack badge + role */
-                 gap:10px;
-             }
-
-             .career-left span:nth-of-type(2){
-                 margin-left: .25rem;
-             }
-
-             .work-title{
-                 flex-direction:column;
-                 gap:8px;
-                 text-align:center;
-             }
-
-                 .work-title .badge{
-                     white-space:normal;
-                 }
-
-                 .badge {
-                     max-width: max-content;
-                 }
-
              }
 
         </style>
@@ -368,7 +188,7 @@
 
             <header class="header">
                 <h1>Philip Ardeljan</h1>
-                <p class="subtitle">Designer</p>
+                <p class="subtitle">I’m a product builder with a background in design. With AI, I can turn a sketch into working software and get it into people’s hands sooner. What I learn from watching them use it shapes what I build next.</p>
             </header>
 
             <section class="career-section">
@@ -376,42 +196,22 @@
                 <h2 class="section-title">Career</h2>
 
                 <div class="career-item">
-                    <div class="career-role">
-                        <div class="career-left">
-                            <span class="badge badge-education">Education</span>
-                            <span>Head of Design at MarkMyWords</span>
-                        </div>
-                    </div>
+                    <span>Head of Design at MarkMyWords</span>
                     <span class="career-date">2025-Present</span>
                 </div>
 
                 <div class="career-item">
-                    <div class="career-role">
-                        <div class="career-left">
-                            <span class="badge badge-education">Education</span>
-                            <span>Product Designer at Maths Pathway</span>
-                        </div>
-                    </div>
+                    <span>Product Designer at Maths Pathway</span>
                     <span class="career-date">2017-2025</span>
                 </div>
 
                 <div class="career-item">
-                    <div class="career-role">
-                        <div class="career-left">
-                            <span class="badge badge-finance">Agriculture</span>
-                            <span>UI/UX Designer at NZX Limited</span>
-                        </div>
-                    </div>
+                    <span>UI/UX Designer at NZX Limited</span>
                     <span class="career-date">2015-2016</span>
                 </div>
 
                 <div class="career-item">
-                    <div class="career-role">
-                        <div class="career-left">
-                            <span class="badge badge-accounting">Finance</span>
-                            <span>UI/UX Designer at Saasu</span>
-                        </div>
-                    </div>
+                    <span>UI/UX Designer at Saasu</span>
                     <span class="career-date">2013-2015</span>
                 </div>
 
@@ -438,64 +238,6 @@
                 </section>
 
             </div>
-
-        </div>
-
-        <section class="carousel-section">
-
-            <div class="work-carousel-container">
-
-                <div class="work-carousel">
-
-                    <div class="work-carousel-content" id="workCarouselContent">
-
-                        <div class="work-item-content active">
-                            <img src="img/1 MarkMyWords - AI Upload Agent.png" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/2 Maths Pathway - Learning Platform.png" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/3 NZX Limited - Trading Interface.png" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/4 Maths Pathway - Student Platform.png" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/5 Maths Pathway - Learning Platform.png" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/6 Loaf - SVG Tool.png" class="work-screenshot">
-                        </div>
-
-                        <div class="work-item-content">
-                            <img src="img/7 Maths Pathway - Learning Platform.png" class="work-screenshot">
-                        </div>
-
-                    </div>
-
-                    <div class="work-caption">
-
-                        <button class="carousel-nav prev" onclick="previousWork()">‹</button>
-
-                        <p class="work-title" id="workTitle"></p>
-
-                        <button class="carousel-nav next" onclick="nextWork()">›</button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <div class="container">
 
             <section class="writing-section">
 
@@ -533,61 +275,13 @@
                 <h2 class="section-title">Want to have a chat?</h2>
 
                 <p>
-                    <a class="contact-link" href="https://x.com/philipardeljan">I'm active on X</a>
+                    <a class="contact-link" href="https://x.com/philipardeljan">Reach out on Twitter (X)</a>
                     or send me an email: philip@ardeljan.com
                 </p>
 
             </section>
 
         </div>
-
-        <script>
-
-         let currentWorkIndex=0;
-
-         const workItems=[
-             {title:"MarkMyWords, AI Upload Agent",category:"Education",class:"badge-education"},
-             {title:"Maths Pathway, Learning Platform",category:"Education",class:"badge-education"},
-             {title:"NZX Limited, Trading Interface",category:"Agriculture",class:"badge-finance"},
-             {title:"Maths Pathway, Student Platform",category:"Education",class:"badge-education"},
-             {title:"Maths Pathway, Learning Platform",category:"Education",class:"badge-education"},
-             {title:"Loaf, SVG Tool",category:"Personal",class:"badge-personal"},
-             {title:"Maths Pathway, Learning Platform",category:"Education",class:"badge-education"}
-         ];
-
-         function nextWork(){
-             currentWorkIndex=(currentWorkIndex+1)%workItems.length;
-             updateWorkCarousel();
-         }
-
-         function previousWork(){
-             currentWorkIndex=(currentWorkIndex-1+workItems.length)%workItems.length;
-             updateWorkCarousel();
-         }
-
-         function updateWorkCarousel(){
-
-             const items=document.querySelectorAll('#workCarouselContent .work-item-content');
-             const title=document.getElementById('workTitle');
-
-             items.forEach((item,index)=>{
-                 if(index===currentWorkIndex){
-                     item.classList.add('active');
-                 }else{
-                     item.classList.remove('active');
-                 }
-             });
-
-             const work=workItems[currentWorkIndex];
-
-             title.innerHTML=
-                 `${work.title}<span class="badge ${work.class}">${work.category}</span>`;
-
-         }
-
-         updateWorkCarousel();
-
-        </script>
 
     </body>
 </html>
