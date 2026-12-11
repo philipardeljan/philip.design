@@ -142,6 +142,32 @@ footer,.row,.face,.cols{overflow-wrap:anywhere}
   small{font-size:12px;gap:5px}
   .cols>div{padding:18px}
 }
+/* Keep the introduction and deck together, with a slightly wider canvas for work. */
+@media(min-width:740px){
+  main{width:min(940px,90%)}
+  header{max-width:870px;margin:auto;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);padding:clamp(54px,5vw,78px) 0 62px}
+  header>div:first-child{text-align:center;padding-bottom:64px}
+  h1{font-size:clamp(66px,8.4vw,92px);line-height:.99;letter-spacing:-.03em}
+  .intro{font-size:clamp(19px,2vw,23px);letter-spacing:-.032em;line-height:1.39;margin:22px auto 0;max-width:16em}
+  .deck{gap:28px}
+  .deck .controls{gap:12px}
+  .bar{margin-bottom:18px}
+  section,footer{margin-bottom:68px}
+  section:not(#work),footer{max-width:820px;margin-inline:auto}
+  h2{font-size:27px;letter-spacing:-.04em}
+  .row{font-size:18px}
+  .cols{margin-top:40px}
+  .cols>div{padding:clamp(18px,2.3vw,28px)}
+  .cols h2{font-size:24px}
+  .cols p{line-height:1.75;margin-top:12px}
+}
+.card{transition:filter .2s ease;-webkit-tap-highlight-color:transparent}
+.card.held{cursor:grabbing;filter:drop-shadow(0 12px 12px #3c280c25)}
+summary.row{transition:color .2s}
+details{overflow:hidden;overflow:clip}
+summary:after{transition:transform .3s ease,background-size .25s ease}
+details[open]:not(.closing) summary:after{transform:translateY(-50%) rotate(180deg)}
+details.closing summary:after{background-size:100% 2px,2px 100%}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -340,100 +366,147 @@ gallery.onpointerup = gallery.onpointercancel = gallery.onlostpointercapture = e
 };
 
 
-const deck = Array.from(document.querySelectorAll('.card'), el => ({el, x:0,y:0,r:0,s:1,vx:0,vy:0,vr:0,vs:0}));
-let drag, frame;
-function render(c){
-  c.el.style.transform = 'translate('+c.x+'px,'+c.y+'px) rotate('+c.r+'deg) scale('+c.s+')';
+// Keep reading order independent of the three physical layers on the table.
+const cards = [...document.querySelectorAll('.card')];
+const stack = $('.stack');
+let active = 0, layers = cards.slice(0,3), grab = null, dealing = false, pending = 0;
+const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
+const pose = (x,y,r,s=1) => 'translate3d('+x+'px,'+y+'px,0) rotate('+r+'deg) scale('+s+')';
+const ease = 'cubic-bezier(.2,.78,.2,1)';
+function positions(){
+  const compact = innerWidth < 960;
+  const gap = innerWidth < 420 ? 7 : compact ? 11 : 16;
+  return [pose(0,0,-2),pose(gap,-6,compact?4:5,.988),pose(-gap,-10,compact?-6:-8,.973)];
 }
-// Integrate the spring in small steps so it settles consistently across refresh rates.
-let last;
-function tick(now){
-  let dt = Math.min((now-last)/1000,.04);
-  last = now;
-  let moving = false;
-  for(const c of deck){
-    if(c === drag?.c) continue;
-    for(const key of ['x','y','r','s']){
-      const v = 'v'+key, target = c.target[key];
-      for(let t=dt;t>0;t-=.008){
-        const step = Math.min(t,.008);
-        c[v] += ((target-c[key])*260 - c[v]*24)*step;
-        c[key] += c[v]*step;
-      }
-      if(reduced.matches || Math.abs(target-c[key])+Math.abs(c[v]) < .01){
-        c[key]=target; c[v]=0;
-      }else moving=true;
+function place(){
+  const poses = positions();
+  cards.forEach(card=>{
+    const i = layers.indexOf(card);
+    card.style.visibility = i<0 ? 'hidden' : 'visible';
+    card.inert = i!==0;
+    if(i>=0){
+      card.style.zIndex = 3-i;
+      card.style.transform = poses[i];
     }
-    render(c);
-  }
-  frame = moving ? requestAnimationFrame(tick) : null;
-}
-function arrange(initial=false){
-  const spread = innerWidth < 420 ? 6 : innerWidth < 960 ? 10 : 18;
-  const angles = innerWidth < 960 ? [-2,4,-6] : [-3,6,-10];
-  deck.forEach((c,i)=>{
-    const slot = Math.min(i,2);
-    c.target={x:[0,spread,-spread][slot],y:[0,-5,-7][slot],r:angles[slot],s:1};
-    c.el.style.visibility = i < 3 ? 'visible' : 'hidden';
-    c.el.style.zIndex = deck.length-i;
-    c.el.inert = i!==0;
-    if(i) c.el.setAttribute('aria-pressed','false');
-    if(initial || i >= 3){Object.assign(c,c.target);render(c)}
   });
-  if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}
 }
-function cycle(dir){
-  if(drag) return;
-  const focus = document.activeElement === deck[0].el;
-  if(dir>0) deck.push(deck.shift()); else deck.unshift(deck.pop());
-  arrange();
-  if(focus) deck[0].el.focus({preventScroll:true});
+function cycle(dir, velocity=0){
+  if(grab) return;
+  if(dealing){pending=dir;return}
+  const [out,middle,back] = layers;
+  const focus = document.activeElement === out;
+  const start = out.style.transform;
+  const width = stack.clientWidth;
+  active = (active+dir+cards.length)%cards.length;
+  const incoming = cards[active];
+  const second = incoming===middle ? back : middle;
+  const prior = [incoming,second].map(el=>layers.includes(el) ? el.style.transform : pose(0,0,0,.87));
+  layers = [incoming,second,out];
+  place();
+  if(focus) incoming.focus({preventScroll:true});
+  if(reduced.matches || !out.animate){out.setAttribute('aria-pressed','false');return}
+  dealing = true;
+  const end = positions();
+  const side = -dir;
+  const duration = 660 - Math.min(180,Math.abs(velocity)*115);
+  const lift = pose(side*width*1.14,-36,side*12,.985);
+  // Change depth only at the outside of the arc, clear of the next face.
+  const flight = out.animate([
+    {transform:start,offset:0,easing:'cubic-bezier(.23,.55,.48,1)'},
+    {transform:lift,offset:.39,easing:'cubic-bezier(.38,0,.17,1)'},
+    {transform:pose(-21,-8,-9,.967),offset:.84,easing:ease},
+    {transform:end[2]}
+  ],duration);
+  out.animate([{zIndex:'5',offset:0},{zIndex:'5',offset:.38},{zIndex:'1',offset:.39},{zIndex:'1'}],duration);
+  [incoming,second].forEach((el,i)=>el.animate([
+    {transform:prior[i],easing:ease},
+    {transform:i ? pose(15,-8,6,.99) : pose(3,-5,-1,1.009),offset:.7,easing:ease},
+    {transform:end[i]}
+  ],duration));
+  flight.onfinish = flight.oncancel = ()=>{
+    out.setAttribute('aria-pressed','false');
+    dealing=false;
+    const queued=pending;
+    pending=0;
+    if(queued) cycle(queued);
+  };
 }
 $('#cardNext').onclick=()=>cycle(1);
 $('#cardPrev').onclick=()=>cycle(-1);
-for(const c of deck){
-  const el=c.el;
+for(const el of cards){
   let moved=false;
   el.onpointerdown=e=>{
-    if(drag || e.button!==0 || !e.isPrimary) return;
+    if(grab || dealing || e.button!==0 || !e.isPrimary) return;
     moved=false;
     el.setPointerCapture(e.pointerId);
-    drag={c,id:e.pointerId,x:e.clientX,y:e.clientY,left:c.x,top:c.y,t:e.timeStamp};
-    c.vx=c.vy=c.vr=c.vs=0;
-    el.style.cursor='grabbing';
-    if(!reduced.matches){c.s=1.045;render(c)}
+    grab={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,t:e.timeStamp,v:0,width:el.clientWidth};
+    el.classList.add('held');
   };
   el.onpointermove=e=>{
-    if(drag?.id!==e.pointerId || drag.c!==c) return;
-    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
-    if(Math.hypot(dx,dy)>6) moved=true;
-    const dt=Math.max(10,e.timeStamp-drag.t);
-    c.vx=Math.max(-1200,Math.min(1200,(drag.left+dx-c.x)*1000/dt));
-    c.vy=Math.max(-1200,Math.min(1200,(drag.top+dy-c.y)*1000/dt));
-    drag.t=e.timeStamp;
-    c.x=drag.left+dx; c.y=drag.top+dy;
-    c.r=reduced.matches?0:Math.max(-18,Math.min(18,dx*.08-3+c.vx*.005));
-    render(c);
+    if(grab?.id!==e.pointerId) return;
+    const dx=e.clientX-grab.x, dy=e.clientY-grab.y;
+    if(!moved && Math.hypot(dx,dy)<5) return;
+    moved=true;
+    const dt=Math.max(5,e.timeStamp-grab.t);
+    grab.v=grab.v*.55+.45*(e.clientX-grab.last)/dt;
+    grab.last=e.clientX;
+    grab.t=e.timeStamp;
+    const x=clamp(dx,-grab.width*1.1,grab.width*1.1);
+    const amount=Math.min(1,Math.abs(x)/90);
+    if(!reduced.matches) el.style.transform=pose(x,clamp(dy*.45,-65,65)-amount*10,-2+11*x/grab.width,1+.035*amount);
   };
   el.onlostpointercapture=el.onpointercancel=el.onpointerup=e=>{
-    if(drag?.id!==e.pointerId || drag.c!==c) return;
-    const dx=e.clientX-drag.x;
-    if(e.timeStamp-drag.t>80) c.vx=c.vy=0;
-    drag=null;
-    el.style.cursor='';
-    if(moved && Math.abs(dx)>Math.min(72,el.clientWidth*.19) && e.type==='pointerup') cycle(dx<0?1:-1);
-    else arrange();
+    if(grab?.id!==e.pointerId) return;
+    const dx=e.clientX-grab.x;
+    const v=e.timeStamp-grab.t>85 ? 0 : grab.v;
+    const pass=Math.abs(dx)>grab.width*.2 || (Math.abs(dx)>16 && Math.abs(v)>.48 && v*dx>0);
+    grab=null;
+    el.classList.remove('held');
+    if(moved && pass && e.type==='pointerup') cycle(dx<0?1:-1,v);
+    else {
+      const from=el.style.transform;
+      place();
+      if(moved && !reduced.matches && el.animate) el.animate([{transform:from},{transform:el.style.transform}],{duration:400,easing:'cubic-bezier(.2,1.32,.32,1)'});
+    }
   };
   el.onclick=e=>{
-    if(!moved || !e.detail) el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');
+    if(!dealing && (!moved || !e.detail)) el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');
   };
   el.onkeydown=e=>{
-    if(e.key==='ArrowLeft') cycle(-1);
-    if(e.key==='ArrowRight') cycle(1);
+    if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+      e.preventDefault();cycle(e.key==='ArrowLeft'?-1:1);
+    }
   };
 }
-arrange(true);
-window.addEventListener('resize',()=>arrange());
+place();
+window.addEventListener('resize',()=>{if(!grab) place()});
+
+// Keep native summary keyboard behaviour. Reverse from the current height on repeat taps.
+for(const row of document.querySelectorAll('details')){
+  const summary=row.querySelector('summary');
+  const content=row.querySelector('p');
+  let animation, fade;
+  summary.addEventListener('click',event=>{
+    if(reduced.matches || !row.animate) return;
+    event.preventDefault();
+    const opening=!row.open || row.classList.contains('closing');
+    const start=row.getBoundingClientRect().height;
+    const opacity=row.open ? getComputedStyle(content).opacity : 0;
+    animation?.cancel();
+    fade?.cancel();
+    row.open=true;
+    row.classList.toggle('closing',!opening);
+    const end=opening ? row.getBoundingClientRect().height : summary.getBoundingClientRect().height+1;
+    const duration=opening?350:265;
+    animation=row.animate([{height:start+'px'},{height:end+'px'}],{duration,easing:'cubic-bezier(.22,.72,.18,1)',fill:'both'});
+    fade=content.animate([{opacity,transform:'translateY('+(opening?-5:0)+'px)'},{opacity:opening?1:0,transform:'translateY('+(opening?0:-5)+'px)'}],{duration:duration*.82,easing:'ease',fill:'both'});
+    animation.onfinish=()=>{
+      row.open=opening;
+      row.classList.remove('closing');
+      animation.cancel();fade.cancel();
+    };
+  });
+}
 </script>
 </body>
 </html>
